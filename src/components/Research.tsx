@@ -36,7 +36,6 @@ export default function Research() {
           .
         </>
       }
-      index="03"
       blurb="Academic and independent research in retrieval, deep learning and markets."
     >
       <ol className="divide-y divide-rule">

@@ -8,7 +8,6 @@ export default function Section({
   id,
   title,
   headline,
-  index,
   blurb,
   aside,
   wide = false,
@@ -19,8 +18,6 @@ export default function Section({
   title: string;
   /** The display headline. Falls back to the title. */
   headline?: ReactNode;
-  /** Section number shown before the label, for example "01". */
-  index?: string;
   /** One line that says what the section is. */
   blurb?: string;
   /** Extra content under the blurb, such as a jump list. */
@@ -36,14 +33,10 @@ export default function Section({
       className="border-t border-rule py-16 md:py-24"
     >
       <header className={`max-w-[22ch] md:max-w-4xl ${wide ? "mb-10 md:mb-12" : "mb-12 md:mb-16"}`}>
-        <p className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-muted">
-          {index && <span className="tabular-nums text-signal">{index}</span>}
-          <span aria-hidden="true" className="h-px w-10 bg-rule" />
-          {title}
-        </p>
+        <p className="text-sm font-semibold text-signal">{title}</p>
         <h2
           id={`${id}-title`}
-          className="mt-5 font-serif text-[2.6rem] font-medium leading-[1.05] tracking-[-0.025em] sm:text-5xl md:text-6xl"
+          className="mt-3 text-balance font-serif text-[2.6rem] font-medium leading-[1.05] tracking-[-0.025em] sm:text-5xl md:text-6xl"
         >
           {headline ?? title}
         </h2>

@@ -13,15 +13,15 @@ function wavePath(amp: number, mid: number, period = 720, periods = 4) {
 type Layer = { fill: string; amp: number; mid: number; height: string; speed: string; reverse?: boolean };
 
 const LAYERS: Layer[] = [
-  { fill: "var(--wave-1)", amp: 26, mid: 58, height: "h-28", speed: "34s", reverse: true },
-  { fill: "var(--wave-2)", amp: 22, mid: 66, height: "h-24", speed: "26s" },
-  { fill: "var(--wave-3)", amp: 18, mid: 80, height: "h-20", speed: "20s", reverse: true },
+  { fill: "var(--wave-1)", amp: 26, mid: 58, height: "h-20", speed: "34s", reverse: true },
+  { fill: "var(--wave-2)", amp: 22, mid: 66, height: "h-16", speed: "26s" },
+  { fill: "var(--wave-3)", amp: 18, mid: 80, height: "h-12", speed: "20s", reverse: true },
 ];
 
 /** Layered colour waves along the bottom edge, drifting slowly. Decorative. */
 export default function Waves() {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-28 overflow-hidden">
+    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-20 overflow-hidden">
       {LAYERS.map((l, i) => (
         <svg
           key={i}

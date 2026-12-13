@@ -66,7 +66,7 @@ export default function StickyNav() {
           Hossain Ahmmed Taufiq
         </a>
 
-        <ul className="-mx-1 flex min-w-0 flex-1 items-center gap-1 overflow-x-auto whitespace-nowrap px-1 text-sm [scrollbar-width:none] sm:justify-end [&::-webkit-scrollbar]:hidden">
+        <ul className="-mx-1 flex min-w-0 flex-1 items-center gap-1 overflow-x-auto whitespace-nowrap px-1 text-sm [scrollbar-width:none] sm:justify-end [mask-image:linear-gradient(90deg,#000_85%,transparent)] sm:[mask-image:none] [&::-webkit-scrollbar]:hidden">
           {LINKS.map((l) => (
             <li key={l.id}>
               <a

@@ -3,6 +3,7 @@ import { siGithub } from "simple-icons";
 import { PORTFOLIO_DATA } from "@/data/portfolioData";
 import TraceDiagram from "./TraceDiagram";
 import Scribble from "./Scribble";
+import SystemDesignButton from "./SystemDesignButton";
 
 const underline =
   "underline decoration-white/30 decoration-2 underline-offset-4 hover:decoration-white";
@@ -49,7 +50,7 @@ export default function Hero() {
             </p>
           )}
 
-          <h1 className="mt-6 font-serif text-[clamp(2.1rem,9.4vw,2.7rem)] font-medium leading-[1.05] tracking-[-0.025em] sm:text-5xl lg:text-[3.2rem] xl:text-[3.6rem]">
+          <h1 className="mt-6 text-balance font-serif text-[clamp(2.1rem,9.4vw,2.7rem)] font-medium leading-[1.1] tracking-[-0.025em] sm:text-5xl lg:text-[2.75rem] xl:text-5xl">
             I build the{" "}
             <Scribble tone="light" variant="swash">
               backend and AI systems
@@ -68,7 +69,7 @@ export default function Hero() {
               href="/resume.pdf"
               target="_blank"
               rel="noreferrer"
-              className="col-span-2 inline-flex items-center justify-center gap-2 bg-white px-5 py-3 text-sm font-semibold text-[#16213a] hover:bg-[#dfe5ff]"
+              className="inline-flex items-center justify-center gap-2 bg-white px-5 py-3 text-sm font-semibold text-[#16213a] hover:bg-[#dfe5ff]"
             >
               <Download className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
               Resume
@@ -80,22 +81,25 @@ export default function Hero() {
               <Mail className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
               Email me
             </a>
-            <a
-              href={links.github}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center justify-center gap-2 border border-white/40 px-5 py-3 text-sm font-semibold hover:bg-white/10"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4" fill="currentColor">
-                <path d={siGithub.path} />
-              </svg>
-              GitHub
-            </a>
+            <div className="col-span-2 sm:col-span-1 [&>div]:w-full sm:[&>div]:w-auto [&_button[aria-haspopup]]:w-full sm:[&_button[aria-haspopup]]:w-auto">
+              <SystemDesignButton />
+            </div>
           </div>
           <p className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium">
             <a href="#work" className={`inline-flex items-center gap-1.5 ${underline}`}>
               Read the work
               <ArrowDown className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
+            </a>
+            <a
+              href={links.github}
+              target="_blank"
+              rel="noreferrer"
+              className={`inline-flex items-center gap-1.5 ${underline}`}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" className="h-3.5 w-3.5" fill="currentColor">
+                <path d={siGithub.path} />
+              </svg>
+              GitHub
             </a>
             <a href={links.linkedin} target="_blank" rel="noreferrer" className={underline}>
               LinkedIn
@@ -136,13 +140,15 @@ export default function Hero() {
                   </p>
                   <p className="mt-2 text-sm leading-snug text-[#d5dcf0]">
                     {p.label}
+                  </p>
+                  <p className="mt-1 text-xs leading-snug text-[#8f9bbd]">
+                    {p.where}
                     {p.tag && (
-                      <span className="ml-2 rounded-sm bg-[#7f95ff]/20 px-1.5 py-0.5 text-[11px] font-medium uppercase tracking-wide text-[#b8c4ff]">
+                      <span className="ml-2 inline-block rounded-sm bg-[#7f95ff]/20 px-1.5 py-0.5 text-[11px] font-medium text-[#b8c4ff]">
                         {p.tag}
                       </span>
                     )}
                   </p>
-                  <p className="mt-1 text-xs leading-snug text-[#8f9bbd]">{p.where}</p>
                 </dd>
               </div>
             ))}

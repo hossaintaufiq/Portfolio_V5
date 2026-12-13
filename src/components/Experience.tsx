@@ -49,8 +49,7 @@ export default function Experience() {
           , and what I owned.
         </>
       }
-      index="02"
-      blurb="Where I have worked, newest first, and what I was responsible for."
+      blurb="Newest first, with what I was responsible for in each role."
     >
       <ol className="relative">
         {roles.map((r) => (
