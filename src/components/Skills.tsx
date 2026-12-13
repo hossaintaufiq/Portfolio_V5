@@ -56,7 +56,6 @@ export default function Skills() {
           every day.
         </>
       }
-      index="04"
       blurb="Grouped by the job they do, strongest first. Backend and AI is where I go deepest."
     >
       <dl className="divide-y divide-rule border-y border-rule">

@@ -1,6 +1,6 @@
 import { PORTFOLIO_DATA } from "@/data/portfolioData";
 import { ARCHITECTURES } from "@/data/architectures";
-import ArchDiagram from "./ArchDiagram";
+import { DesignButton, DesignPanel } from "./DesignToggle";
 import fs from "node:fs";
 import path from "node:path";
 import ProjectVisual from "./ProjectVisual";
@@ -8,6 +8,7 @@ import Highlight from "./Highlight";
 import Scribble from "./Scribble";
 import Section from "./Section";
 import TechList from "./TechList";
+import SystemDesignButton from "./SystemDesignButton";
 
 const FEATURED = ["softlligence-cloud", "shorborno-cloud", "kia-bangladesh", "playpen-school", "lucy-ai-assistant"];
 
@@ -80,10 +81,11 @@ export default function Work() {
           , end to end.
         </>
       }
-      index="01"
-      blurb="Every featured project comes with its real architecture. Hover any part to see why it exists."
+      blurb="Open a project's system design to see how it is built, then select any part to see why it exists."
       aside={
-        <ol className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        <div className="space-y-5">
+          <SystemDesignButton tone="light" />
+          <ol className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
           {featured.map((p, i) => (
             <li key={p.id}>
               <a href={`#${p.id}`} className="font-medium underline decoration-rule decoration-2 underline-offset-4 hover:decoration-signal">
@@ -93,6 +95,7 @@ export default function Work() {
             </li>
           ))}
         </ol>
+        </div>
       }
     >
       <ol className="divide-y divide-rule">
@@ -109,7 +112,7 @@ export default function Work() {
                   {String(idx + 1).padStart(2, "0")} / {p.category.toLowerCase()}
                   {p.status && ` / ${p.status.toLowerCase()}`}
                 </p>
-                <h3 className="mt-2 font-serif text-3xl font-medium tracking-tight md:text-4xl">
+                <h3 className="mt-2 text-balance font-serif text-3xl font-medium tracking-tight md:text-4xl">
                   <Scribble variant="swash" inView>
                     {name}
                   </Scribble>
@@ -137,6 +140,11 @@ export default function Work() {
                     </span>
                   )}
                 </p>
+                {ARCHITECTURES[p.id] && (
+                  <div className="mt-4">
+                    <DesignButton id={p.id} />
+                  </div>
+                )}
               </div>
 
               <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-10">
@@ -165,7 +173,7 @@ export default function Work() {
                 </div>
               </div>
 
-              {ARCHITECTURES[p.id] && <ArchDiagram arch={ARCHITECTURES[p.id]} />}
+              {ARCHITECTURES[p.id] && <DesignPanel id={p.id} arch={ARCHITECTURES[p.id]} />}
 
               <TechList items={p.technologies} className="mt-6 text-sm text-muted" />
 
@@ -252,7 +260,17 @@ export default function Work() {
                   </>
                 )}
                 <TechList items={p.technologies.slice(0, 4)} className="mt-2" />
+                {ARCHITECTURES[p.id] && (
+                  <span className="mt-3 block">
+                    <DesignButton id={p.id} />
+                  </span>
+                )}
               </span>
+              {ARCHITECTURES[p.id] && (
+                <div className="min-w-0 sm:col-span-2">
+                  <DesignPanel id={p.id} arch={ARCHITECTURES[p.id]} />
+                </div>
+              )}
             </li>
           );
         })}

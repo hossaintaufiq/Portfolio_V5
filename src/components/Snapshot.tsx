@@ -34,7 +34,7 @@ export default function Snapshot() {
 
   return (
     <section aria-labelledby="snapshot-title" className="pt-12 md:pt-16">
-      <div className="snapshot relative overflow-hidden p-6 pb-28 text-[var(--snap-fg)] shadow-[0_34px_70px_-34px_var(--snap-shadow)] md:p-10 md:pb-32">
+      <div className="snapshot relative overflow-hidden p-6 pb-20 text-[var(--snap-fg)] shadow-[0_34px_70px_-34px_var(--snap-shadow)] md:p-10 md:pb-24">
         <Waves />
 
         <div className="relative">

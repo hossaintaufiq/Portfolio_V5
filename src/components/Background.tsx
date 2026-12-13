@@ -17,7 +17,6 @@ export default function Background() {
           .
         </>
       }
-      index="05"
       blurb="Education, certifications, volunteering and languages."
     >
       <div className="grid gap-12 md:grid-cols-2">
