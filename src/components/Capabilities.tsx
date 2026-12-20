@@ -12,6 +12,31 @@ const plain = (s: string) => s.toLowerCase().replace(/\.js\b/g, "").replace(/[^a
 
 const builtWith = (skill: string) => projects.filter((p) => p.technologies.some((t) => plain(t) === plain(skill)));
 
+const TOTAL = skills.reduce((n, c) => n + c.skills.length, 0);
+
+/** A point on the dial, `turns` of the way round from twelve o'clock. */
+function point(turns: number, r: number) {
+  const a = turns * Math.PI * 2 - Math.PI / 2;
+  return `${(100 + r * Math.cos(a)).toFixed(2)} ${(100 + r * Math.sin(a)).toFixed(2)}`;
+}
+
+/** One arc per discipline, each as long as its share of the skills. */
+function Dial({ group }: { group: number }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 200 200">
+      {Array.from({ length: 72 }, (_, i) => (
+        <path key={i} d={`M${point(i / 72, i % 6 ? 90 : 86)}L${point(i / 72, 94)}`} className={i % 6 ? "tick" : "tick major"} />
+      ))}
+      {skills.map((c, i) => {
+        const before = skills.slice(0, i).reduce((n, s) => n + s.skills.length, 0);
+        const from = before / TOTAL + 0.005;
+        const to = (before + c.skills.length) / TOTAL - 0.005;
+        return <path key={c.categoryCode} d={`M${point(from, 79)}A79 79 0 ${to - from > 0.5 ? 1 : 0} 1 ${point(to, 79)}`} className={i === group ? "share on" : "share"} />;
+      })}
+    </svg>
+  );
+}
+
 /** The line of light from the core to the chosen skill. */
 function Beam({ x, y }: { x: number; y: number }) {
   return <line x1="50" y1="50" x2={x} y2={y} />;
@@ -99,8 +124,10 @@ export default function Capabilities() {
           {chosen >= 0 && <Beam {...place(chosen, count, turn)} />}
         </svg>
         <div className="orbit-core">
-          <p className="display text-2xl">{current.name}</p>
-          <p className="meta mt-2">{count} skills</p>
+          <Dial group={group} />
+          <p className="display text-6xl !leading-none tabular-nums">{picked ? used.length : count}</p>
+          <p className="meta mt-2 !text-[0.625rem]">{picked ? (used.length === 1 ? "project uses it" : "projects use it") : `of ${TOTAL} skills`}</p>
+          <p className="meta mt-1 max-w-[9rem] !text-[0.625rem] !text-signal">{picked ?? current.name}</p>
         </div>
         {current.skills.map((s, i) => (
           <button

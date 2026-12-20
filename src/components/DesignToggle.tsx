@@ -59,7 +59,7 @@ export function DesignPanel({ id, arch }: { id: string; arch: Architecture }) {
             onClick={() =>
               window.dispatchEvent(new CustomEvent<Detail>(EVENT, { detail: { id, force: false } }))
             }
-            className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-muted underline underline-offset-4 hover:text-signal"
+            className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-muted underline underline-offset-4 hover:text-signal"
           >
             <X className="h-3.5 w-3.5" aria-hidden="true" />
             Hide system design

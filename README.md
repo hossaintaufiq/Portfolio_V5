@@ -59,7 +59,7 @@ Backend AI Engineer · Distributed Systems · Applied AI
 | Work | Five selected projects, screenshot and details swapping sides, then an archive |
 | Engineering | A yard of pillars you can break; a scanning agent traces the fault |
 | Experience | Short summaries, detail on request |
-| Skills | A turning system for each discipline; pick a skill to see where it was used |
+| Skills | A turning system for each discipline round a measured dial; pick a skill to see where it was used |
 | Research and background | Lit doorways that open on hover, then oversized results |
 | Contact | The opening scene again, behind direct links and a form |
 

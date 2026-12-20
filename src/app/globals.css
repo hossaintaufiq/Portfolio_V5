@@ -182,6 +182,16 @@ body:has(.hero[data-exploring="true"]) .nav {
     letter-spacing: 0.12em;
   }
 }
+.brand span {
+  white-space: nowrap;
+}
+@media (max-width: 379px) {
+  .brand {
+    gap: 0.45rem;
+    font-size: 0.5625rem;
+    letter-spacing: 0.06em;
+  }
+}
 .brand svg {
   width: 2.5rem;
   height: 2.25rem;
@@ -218,7 +228,7 @@ body:has(.hero[data-exploring="true"]) .nav {
   align-items: baseline;
   gap: 2rem;
   padding: 0.9rem 0;
-  font: 400 clamp(1.8rem, 6vh, 3.5rem) / 1.1 var(--font-display), sans-serif;
+  font: 400 clamp(1.5rem, min(6vh, 8.4vw), 3.5rem) / 1.1 var(--font-display), sans-serif;
   text-transform: uppercase;
   transition: color 0.2s, padding 0.3s;
 }
@@ -399,6 +409,32 @@ body:has(.hero[data-exploring="true"]) .nav {
     border-left: 1px solid var(--rule);
     padding-left: 1.5rem;
   }
+}
+
+/* Narrow screens: more shade behind the words, which sit over the bright doorway. */
+@media (max-width: 639px) {
+  .hero-shade {
+    background: linear-gradient(transparent 18%, rgba(7, 8, 10, 0.72) 42%, rgba(7, 8, 10, 0.9) 62%, var(--page-a));
+  }
+  .hero-title {
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.9);
+  }
+}
+
+/* Phones on their side: a smaller headline that leaves the scene in view. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .hero-title {
+    font-size: 13svh;
+  }
+  .hero-shade {
+    background: linear-gradient(90deg, rgba(7, 8, 10, 0.92), rgba(7, 8, 10, 0.7) 45%, transparent 75%), linear-gradient(transparent 80%, var(--page-a));
+  }
+}
+
+/* While exploring, the scene is exactly one screen. */
+.hero[data-exploring="true"] {
+  height: 100svh;
+  min-height: 0;
 }
 
 /* Wide screens: the words move left of the monolith. */
@@ -784,17 +820,38 @@ body:has(.hero[data-exploring="true"]) .nav {
     top: 50%;
     left: 50%;
     display: flex;
-    width: 14rem;
-    height: 14rem;
+    width: 16rem;
+    height: 16rem;
     translate: -50% -50%;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 1rem;
     border-radius: 50%;
+    background: var(--page-a);
     text-align: center;
-    background: radial-gradient(circle at 50% 108%, rgba(var(--ember), 0.75), rgba(var(--ember), 0.12) 34%, transparent 55%), radial-gradient(circle at 38% 28%, #2a2829, #0b0b0d 70%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 90px -10px rgba(var(--ember), 0.45);
+    line-height: 1.4;
+  }
+  .orbit-core svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+  }
+  .orbit-core .tick {
+    stroke: rgba(237, 241, 242, 0.22);
+    stroke-width: 0.6;
+  }
+  .orbit-core .tick.major {
+    stroke: rgba(237, 241, 242, 0.7);
+  }
+  .orbit-core .share {
+    stroke: rgba(var(--ember), 0.3);
+    stroke-width: 3;
+  }
+  .orbit-core .share.on {
+    stroke: var(--signal);
+    stroke-width: 5;
   }
   .moon {
     position: absolute;
@@ -972,6 +1029,39 @@ body:has(.hero[data-exploring="true"]) .nav {
   inset: 0;
   background: linear-gradient(var(--page-a), rgba(7, 8, 10, 0.55) 30%, rgba(7, 8, 10, 0.92) 78%), url("/hero-poster.webp") center top / cover;
   pointer-events: none;
+}
+
+/* The form, boxed so it reads over the scene behind it. */
+.form-card {
+  position: relative;
+  border: 1px solid rgba(237, 241, 242, 0.22);
+  background: rgba(10, 11, 13, 0.86);
+  padding: 1.25rem;
+  box-shadow: 0 30px 70px -30px #000;
+}
+.form-card::before,
+.form-card::after {
+  content: "";
+  position: absolute;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid var(--signal);
+  pointer-events: none;
+}
+.form-card::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+}
+.form-card::after {
+  right: -1px;
+  bottom: -1px;
+  border-width: 0 2px 2px 0;
+}
+@media (min-width: 640px) {
+  .form-card {
+    padding: 2rem;
+  }
 }
 
 .slides {

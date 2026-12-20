@@ -59,8 +59,8 @@ export default function Nav() {
         <div className="nav-wide">
           <PaletteButton />
         </div>
-        <button type="button" onClick={() => menu.current?.showModal()} aria-haspopup="dialog" className="nav-text nav-burger">
-          Menu
+        <button type="button" onClick={() => menu.current?.showModal()} aria-haspopup="dialog" className="nav-text nav-burger min-w-11 justify-center">
+          <span className="max-[379px]:sr-only">Menu</span>
           <Menu className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
         </button>
       </div>

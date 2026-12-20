@@ -5,7 +5,7 @@ import type { Project } from "@/data/portfolioData";
 import { DesignButton, DesignPanel } from "./DesignToggle";
 import Chapter from "./Chapter";
 
-const link = "inline-flex items-center gap-1 text-signal underline underline-offset-4";
+const link = "inline-flex min-h-11 items-center gap-1 text-signal underline underline-offset-4";
 
 function Entry({ p, i }: { p: Project; i: number }) {
   const live = isSpecific(p.liveUrl) ? p.liveUrl : undefined;
