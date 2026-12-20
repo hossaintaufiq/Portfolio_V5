@@ -398,11 +398,6 @@ summary:focus-visible {
     animation-timeline: view();
     animation-range: entry 0% cover 45%;
   }
-  .slide-back {
-    animation: slide-back linear both;
-    animation-timeline: view();
-    animation-range: entry 0% cover 45%;
-  }
   .portrait img {
     animation: develop linear both;
     animation-timeline: view();
@@ -456,9 +451,6 @@ summary:focus-visible {
 }
 @keyframes slide {
   from { translate: -9vw 0; }
-}
-@keyframes slide-back {
-  from { translate: 9vw 0; }
 }
 @keyframes develop {
   from { filter: grayscale(1); scale: 1.15; }

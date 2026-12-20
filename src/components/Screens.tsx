@@ -2,7 +2,7 @@ import Image from "next/image";
 
 /**
  * Every capture of a product, flat and uncropped: the first large, the rest
- * side by side. Never shown wider than the file can stay sharp.
+ * side by side. Sizes stay well inside what the files can show sharply.
  */
 export default function Screens({ name, shots }: { name: string; shots: { src: string; label: string }[] }) {
   return (
@@ -16,7 +16,7 @@ export default function Screens({ name, shots }: { name: string; shots: { src: s
               width={1440}
               height={900}
               quality={90}
-              sizes={i === 0 ? "(min-width: 1232px) 1152px, 100vw" : "(min-width: 1232px) 564px, (min-width: 768px) 50vw, 100vw"}
+              sizes={i === 0 ? "(min-width: 1520px) 820px, (min-width: 1024px) 56vw, 100vw" : "(min-width: 1520px) 400px, (min-width: 768px) 30vw, 100vw"}
               className="h-auto w-full"
             />
           </a>
