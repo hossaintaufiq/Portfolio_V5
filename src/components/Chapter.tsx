@@ -1,0 +1,14 @@
+import type { ReactNode } from "react";
+
+/** A section opener: a small index line and a very large title. */
+export default function Chapter({ index, title, note }: { index: string; title: ReactNode; note: string }) {
+  return (
+    <header className="reveal mb-14 md:mb-20">
+      <div className="meta flex justify-between gap-6 border-t border-rule pt-4">
+        <span>{index}</span>
+        <span className="max-w-[34ch] text-right">{note}</span>
+      </div>
+      <h2 className="display mt-8 text-[clamp(2.4rem,9vw,8rem)]">{title}</h2>
+    </header>
+  );
+}

@@ -31,7 +31,8 @@ const ALIASES: Record<string, string[]> = {
   corvexa: ["corvexa", "fraud"],
   "softlligence-cloud": ["softlligence", "manufacturing cloud", "erp", "mis", "steel mill", "garments", "saas"],
   "shorborno-cloud": ["shorborno", "school management", "zerodevs", "zero devs", "laravel"],
-  "kia-bangladesh": ["kia", "showroom", "femur", "physio"],
+  "kia-bangladesh": ["kia", "showroom"],
+  "femur-physio": ["femur", "physio", "clinic"],
   "playpen-school": ["playpen", "school", "cms"],
   "lucy-ai-assistant": ["lucy", "voice assistant", "jarvis", "assistant"],
   "mango-ev": ["mango", "ev", "electric vehicle"],
@@ -75,6 +76,7 @@ const SHORT_LABEL: Record<string, string> = {
   corvexa: "Corvexa",
   "softlligence-cloud": "Softlligence",
   "kia-bangladesh": "KIA",
+  "femur-physio": "Femur",
 };
 
 const projectName = (p: Project) => NAMES[p.id] ?? p.title;

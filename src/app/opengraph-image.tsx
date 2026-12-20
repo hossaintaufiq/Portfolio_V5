@@ -25,11 +25,11 @@ export default function Image() {
           padding: 72,
           color: "#ffffff",
           background:
-            "radial-gradient(900px 520px at 90% 0%, rgba(36,64,216,0.7), rgba(36,64,216,0) 65%), linear-gradient(165deg, #16213a 0%, #0f1527 100%)",
+            "radial-gradient(900px 520px at 90% 0%, rgba(200,255,61,0.18), rgba(200,255,61,0) 65%), linear-gradient(165deg, #0e1013 0%, #07080a 100%)",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <div style={{ display: "flex", fontSize: 30, color: "#aab4cf" }}>Hossain Ahmmed Taufiq</div>
+          <div style={{ display: "flex", fontSize: 30, color: "#929aa3" }}>Hossain Ahmmed Taufiq</div>
           <div
             style={{
               display: "flex",
@@ -41,7 +41,7 @@ export default function Image() {
               padding: "8px 20px",
             }}
           >
-            <div style={{ width: 12, height: 12, borderRadius: 999, background: "#5fd38d", marginRight: 12 }} />
+            <div style={{ width: 12, height: 12, borderRadius: 999, background: "#c8ff3d", marginRight: 12 }} />
             Open to backend and AI roles
           </div>
         </div>
@@ -57,16 +57,16 @@ export default function Image() {
               maxWidth: 1000,
             }}
           >
-            I build backend and AI systems for real businesses.
+            I BUILD INTELLIGENT SYSTEMS.
           </div>
-          <div style={{ display: "flex", width: 420, height: 6, background: "#7f95ff", marginTop: 18, borderRadius: 6 }} />
+          <div style={{ display: "flex", width: 420, height: 6, background: "#c8ff3d", marginTop: 18, borderRadius: 6 }} />
         </div>
 
         <div style={{ display: "flex", gap: 56 }}>
           {proof.map(([big, small]) => (
             <div key={big} style={{ display: "flex", flexDirection: "column" }}>
               <div style={{ display: "flex", fontSize: 52, fontWeight: 600, letterSpacing: -1 }}>{big}</div>
-              <div style={{ display: "flex", fontSize: 22, color: "#aab4cf", marginTop: 4 }}>{small}</div>
+              <div style={{ display: "flex", fontSize: 22, color: "#929aa3", marginTop: 4 }}>{small}</div>
             </div>
           ))}
         </div>

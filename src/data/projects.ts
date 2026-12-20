@@ -1,7 +1,7 @@
 import { PORTFOLIO_DATA, type Project } from "./portfolioData";
 
 /** The resume projects, highlighted first and in this order. */
-export const FEATURED = ["vesperyn", "corvexa", "softlligence-cloud", "kia-bangladesh"];
+export const FEATURED = ["vesperyn", "corvexa", "softlligence-cloud", "kia-bangladesh", "femur-physio"];
 
 /** Everything else, strongest first. */
 const MORE = [
@@ -21,7 +21,8 @@ export const NAMES: Record<string, string> = {
   vesperyn: "Vesperyn",
   corvexa: "Corvexa",
   "softlligence-cloud": "Softlligence Cloud",
-  "kia-bangladesh": "KIA and Femur Physio",
+  "kia-bangladesh": "KIA Bangladesh",
+  "femur-physio": "Femur Physio",
   "shorborno-cloud": "Shorborno Cloud",
   "playpen-school": "Playpen School website",
   "mango-ev": "Mango Electric Vehicle website",
@@ -48,9 +49,9 @@ export const SHOTS: Record<string, { src: string; label: string }[]> = {
   ],
   "softlligence-cloud": [{ src: "/projects/softlligence-1.webp", label: "Steel mill overview" }],
   "kia-bangladesh": [
-    { src: "/projects/kia-1.webp", label: "KIA Bangladesh" },
-    { src: "/projects/femur-1.webp", label: "Femur Physio" },
+    { src: "/projects/kia-1.webp", label: "Home page" },
   ],
+  "femur-physio": [{ src: "/projects/femur-1.webp", label: "Home page" }],
 };
 
 const byId = (ids: string[]) =>

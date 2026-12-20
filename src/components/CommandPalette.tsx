@@ -11,13 +11,12 @@ import {
   Layers,
   Mail,
   MessageCircle,
-  Moon,
   Search,
   User,
   Wrench,
 } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolioData";
-import { OPEN_GUIDE, OPEN_PALETTE, goTo, toggleTheme } from "@/lib/nav";
+import { OPEN_GUIDE, OPEN_PALETTE, goTo } from "@/lib/nav";
 
 type Item = {
   label: string;
@@ -40,7 +39,8 @@ const ITEMS: Item[] = [
   { group: "Projects", label: "Vesperyn", hint: "Incident intelligence", icon: FolderGit2, keywords: "aiops agent observability", run: () => goTo("vesperyn") },
   { group: "Projects", label: "Corvexa", hint: "Graph-based fraud detection", icon: FolderGit2, keywords: "fraud graph gnn xgboost", run: () => goTo("corvexa") },
   { group: "Projects", label: "Softlligence Manufacturing Cloud", hint: "Multi-tenant ERP", icon: FolderGit2, keywords: "erp steel garments saas", run: () => goTo("softlligence-cloud") },
-  { group: "Projects", label: "KIA Bangladesh and Femur Physio", hint: "Client platforms", icon: FolderGit2, keywords: "three.js 3d clinic sslcommerz", run: () => goTo("kia-bangladesh") },
+  { group: "Projects", label: "KIA Bangladesh", hint: "3D car showroom", icon: FolderGit2, keywords: "three.js 3d sslcommerz", run: () => goTo("kia-bangladesh") },
+  { group: "Projects", label: "Femur Physio", hint: "Clinic platform", icon: FolderGit2, keywords: "clinic booking cms crm sslcommerz", run: () => goTo("femur-physio") },
   { group: "Projects", label: "Shorborno Cloud", hint: "School SaaS", icon: FolderGit2, keywords: "school laravel php", run: () => goTo("shorborno-cloud") },
   { group: "Projects", label: "Playpen School", hint: "CMS, admissions, payments", icon: FolderGit2, keywords: "school cms payment", run: () => goTo("playpen-school") },
   { group: "Projects", label: "Lucy", hint: "Local voice assistant", icon: FolderGit2, keywords: "voice ollama whisper", run: () => goTo("lucy-ai-assistant") },
@@ -50,7 +50,6 @@ const ITEMS: Item[] = [
   { group: "Actions", label: "Open GitHub", hint: "Source and repositories", icon: ArrowUpRight, keywords: "code repos", run: () => window.open(identity.links.github, "_blank", "noopener") },
   { group: "Actions", label: "Open LinkedIn", hint: "Profile", icon: ArrowUpRight, keywords: "profile", run: () => window.open(identity.links.linkedin, "_blank", "noopener") },
   { group: "Actions", label: "Ask the guide", hint: "Chat that navigates", icon: MessageCircle, keywords: "chat bot help", run: () => window.dispatchEvent(new Event(OPEN_GUIDE)) },
-  { group: "Actions", label: "Switch theme", hint: "Light or dark", icon: Moon, keywords: "dark light mode", run: toggleTheme },
 ];
 
 /** A Ctrl or Cmd + K quick finder for every part of the page. */
@@ -116,7 +115,7 @@ export default function CommandPalette() {
 
   return (
     <div
-      className="fixed inset-0 z-[70] flex items-start justify-center bg-[#0b1020]/60 px-4 pt-[12vh] backdrop-blur-sm"
+      className="fixed inset-0 z-[70] flex items-start justify-center bg-black/70 px-4 pt-[12vh] backdrop-blur-sm"
       onMouseDown={(e) => e.target === e.currentTarget && setOpen(false)}
     >
       <div
@@ -185,12 +184,12 @@ export default function CommandPalette() {
                   onMouseMove={() => setIndex(i)}
                   onClick={() => run(it)}
                   className={`mx-2 flex cursor-pointer items-center gap-3 px-3 py-2.5 ${
-                    i === index ? "bg-[#2440d8] text-white" : ""
+                    i === index ? "bg-signal text-paper" : ""
                   }`}
                 >
                   <Icon className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                   <span className="text-sm font-medium">{it.label}</span>
-                  <span className={`ml-auto truncate text-xs ${i === index ? "text-white/80" : "text-muted"}`}>
+                  <span className={`ml-auto truncate text-xs ${i === index ? "text-paper/80" : "text-muted"}`}>
                     {it.hint}
                   </span>
                   {i === index && <CornerDownLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}

@@ -14,7 +14,6 @@ const GREETING: Reply = {
 
 export default function ChatGuide() {
   const [open, setOpen] = useState(false);
-  const [teaser, setTeaser] = useState(false);
   const [typing, setTyping] = useState(false);
   const [input, setInput] = useState("");
   const [chips, setChips] = useState<string[]>(GREETING.chips ?? []);
@@ -33,22 +32,11 @@ export default function ChatGuide() {
     }, 0);
     const onOpen = () => {
       setOpen(true);
-      setTeaser(false);
     };
     window.addEventListener(OPEN_GUIDE, onOpen);
     return () => {
       window.clearTimeout(t);
       window.removeEventListener(OPEN_GUIDE, onOpen);
-    };
-  }, []);
-
-  // A gentle nudge once, a few seconds in.
-  useEffect(() => {
-    const show = window.setTimeout(() => setTeaser(true), 3500);
-    const hide = window.setTimeout(() => setTeaser(false), 12000);
-    return () => {
-      window.clearTimeout(show);
-      window.clearTimeout(hide);
     };
   }, []);
 
@@ -101,17 +89,17 @@ export default function ChatGuide() {
           role="dialog"
           aria-label="Portfolio guide"
           onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
-          className="absolute bottom-16 right-0 flex h-[min(34rem,calc(100dvh-7rem))] w-[calc(100vw-2rem)] max-w-[24rem] flex-col overflow-hidden border border-rule bg-[var(--arch-node)] text-ink shadow-[0_30px_70px_-20px_rgba(22,33,58,0.55)]"
+          className="absolute bottom-16 right-0 flex h-[min(34rem,calc(100dvh-7rem))] w-[calc(100vw-2rem)] max-w-[24rem] flex-col overflow-hidden border border-rule bg-[var(--arch-node)] text-ink shadow-[0_30px_70px_-20px_rgba(0,0,0,0.8)]"
         >
-          <div className="flex items-center justify-between bg-[#16213a] px-4 py-3 text-white">
+          <div className="flex items-center justify-between border-b border-rule bg-[var(--page-b)] px-4 py-3">
             <div className="flex items-center gap-3">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#2440d8] font-serif text-sm font-semibold">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-signal font-serif text-sm font-semibold text-paper">
                 T
               </span>
               <div className="leading-tight">
                 <p className="text-sm font-semibold">Portfolio guide</p>
-                <p className="flex items-center gap-1.5 text-xs text-[#aab4cf]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#5fd38d]" />
+                <p className="flex items-center gap-1.5 text-xs text-muted">
+                  <span className="h-1.5 w-1.5 rounded-full bg-signal" />
                   Ask, or tell me where to go
                 </p>
               </div>
@@ -120,7 +108,7 @@ export default function ChatGuide() {
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close the guide"
-              className="rounded p-1 text-[#aab4cf] hover:text-white"
+              className="rounded p-1 text-muted hover:text-ink"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -137,7 +125,7 @@ export default function ChatGuide() {
                 <div
                   className={`max-w-[88%] whitespace-pre-line px-3.5 py-2.5 text-sm leading-relaxed ${
                     m.from === "user"
-                      ? "bg-[#2440d8] text-white"
+                      ? "bg-signal text-paper"
                       : "border border-rule bg-[var(--surface)]"
                   }`}
                 >
@@ -227,7 +215,7 @@ export default function ChatGuide() {
               type="submit"
               aria-label="Send"
               disabled={!input.trim() || typing}
-              className="flex h-9 w-9 items-center justify-center bg-[#2440d8] text-white disabled:opacity-40"
+              className="flex h-9 w-9 items-center justify-center bg-signal text-paper disabled:opacity-40"
             >
               <ArrowUp className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -235,21 +223,14 @@ export default function ChatGuide() {
         </div>
       )}
 
-      {!open && teaser && (
-        <p className="absolute bottom-3 right-16 whitespace-nowrap border border-rule bg-[var(--arch-node)] px-3 py-2 text-xs font-medium text-ink shadow-lg">
-          Need a guide? Ask me anything.
-        </p>
-      )}
-
       <button
         type="button"
         onClick={() => {
           setOpen((o) => !o);
-          setTeaser(false);
-        }}
+            }}
         aria-expanded={open}
         aria-label={open ? "Close the portfolio guide" : "Open the portfolio guide"}
-        className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#2440d8] text-white shadow-[0_14px_30px_-8px_rgba(36,64,216,0.7)] transition-transform hover:scale-105"
+        className="relative flex h-14 w-14 items-center justify-center rounded-full border border-rule bg-[var(--page-b)] text-signal transition-transform hover:scale-105"
       >
         {open ? (
           <X className="h-6 w-6" aria-hidden="true" />
@@ -258,8 +239,8 @@ export default function ChatGuide() {
         )}
         {!open && (
           <span className="absolute right-0.5 top-0.5 flex h-3 w-3">
-            <span className="absolute inline-flex h-full w-full rounded-full bg-[#5fd38d] opacity-70 motion-safe:animate-ping" />
-            <span className="relative inline-flex h-3 w-3 rounded-full border-2 border-[#2440d8] bg-[#5fd38d]" />
+            <span className="absolute inline-flex h-full w-full rounded-full bg-signal opacity-70 motion-safe:animate-ping" />
+            <span className="relative inline-flex h-3 w-3 rounded-full border-2 border-[var(--page-b)] bg-signal" />
           </span>
         )}
       </button>
