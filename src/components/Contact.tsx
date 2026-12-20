@@ -34,7 +34,7 @@ export default function Contact() {
       aria-labelledby="contact-title"
       className="grade-contact text-white"
     >
-      <div className="mx-auto grid max-w-[1180px] gap-12 px-5 py-16 sm:px-6 md:gap-16 md:px-10 md:py-28 lg:grid-cols-12 min-[1700px]:max-w-[1320px]">
+      <div className="mx-auto grid max-w-[1120px] gap-12 px-5 py-16 sm:px-8 md:gap-16 md:py-28 lg:grid-cols-12">
         <div className="lg:col-span-6">
           <h2
             id="contact-title"
