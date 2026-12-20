@@ -21,7 +21,7 @@ const LINKS: Record<string, { label: string; href: string }> = {
   "res-stock": { label: "Read the source", href: "https://github.com/hossaintaufiq/StockPricePrediction" },
 };
 
-/** Each line of research is a doorway; one stands open at a time. */
+/** Each line of research is a doorway; pointing at one opens it. Tap and keyboard focus do too. */
 export default function Research() {
   const [open, setOpen] = useState(PORTFOLIO_DATA.research[0].id);
   return (
@@ -32,8 +32,14 @@ export default function Research() {
           const link = LINKS[r.id] ?? (isSpecific(r.githubUrl) ? { label: "Read the source", href: r.githubUrl! } : undefined);
           const here = open === r.id;
           return (
-            <li key={r.id} id={r.id} className="gate" data-open={here}>
-              <button type="button" aria-expanded={here} aria-controls={`${r.id}-body`} onClick={() => setOpen(r.id)} className="gate-head">
+            <li
+              key={r.id}
+              id={r.id}
+              className="gate"
+              data-open={here}
+              onPointerEnter={(e) => e.pointerType === "mouse" && window.matchMedia("(min-width: 1100px)").matches && setOpen(r.id)}
+            >
+              <button type="button" aria-expanded={here} aria-controls={`${r.id}-body`} onClick={() => setOpen(r.id)} onFocus={() => setOpen(r.id)} className="gate-head">
                 <span className="meta block">{r.timeline}</span>
                 <span className="meta mt-1 block !text-signal">{r.status}</span>
                 <span className={`display mt-6 block !normal-case !leading-[1.15] ${here ? "text-[clamp(1.6rem,2.6vw,2.4rem)]" : "text-xl"}`}>
