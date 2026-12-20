@@ -10,7 +10,7 @@ const EVENT = "toggle-design";
 type Detail = { id: string; force?: boolean };
 
 /** Ask a project's system design to open (or flip), then scroll to it. */
-export function showDesign(id: string, force?: boolean) {
+function showDesign(id: string, force?: boolean) {
   window.dispatchEvent(new CustomEvent<Detail>(EVENT, { detail: { id, force } }));
   window.setTimeout(() => goTo(`${id}-design`), 60);
 }
