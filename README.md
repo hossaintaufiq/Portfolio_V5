@@ -57,10 +57,10 @@ Backend AI Engineer · Distributed Systems · Applied AI
 | Intro | 3D monolith scene with an explore mode |
 | About | One large sentence, studio photograph, four figures |
 | Work | Five selected projects, screenshot and details swapping sides, then an archive |
-| Engineering | A simulated system you can break, traced as Vesperyn would |
+| Engineering | A yard of pillars you can break; a scanning agent traces the fault |
 | Experience | Short summaries, detail on request |
-| Capabilities | Pinned horizontal track on large screens, grid elsewhere |
-| Research and background | An uneven editorial grid and oversized results |
+| Skills | An orbit for each discipline; pick a skill to see where it was used |
+| Research and background | Lit doorways that open, then oversized results |
 | Contact | The opening scene again, behind direct links and a form |
 
 ## Selected projects
@@ -82,7 +82,7 @@ Backend AI Engineer · Distributed Systems · Applied AI
 - A still of the hero shows at once; Three.js loads after the page, once the browser is idle.
 - The scene is generated in code, with no model or texture files.
 - It draws at 30 frames a second, only while on screen, with fewer objects on phones.
-- Without a capable GPU the still remains and the system map becomes a flat, clickable diagram.
+- Without a capable GPU the still remains.
 - Semantic headings, a skip link, visible focus, a keyboard command palette (`Ctrl` / `⌘` + `K`).
 
 ## Run it locally
@@ -123,8 +123,7 @@ src/
     architectures.ts   system design diagrams
   lib/
     heroscene.ts       the opening 3D scene
-    systemmap.ts       the 3D system map
-    incident.ts        services and scripted findings for the system map
+    incident.ts        services and scripted findings for the engineering yard
     guide.ts           answers for the portfolio guide
 public/
   projects/       product screenshots

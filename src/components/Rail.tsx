@@ -7,6 +7,8 @@ const STOPS = [
   { id: "work", label: "Work" },
   { id: "engineering", label: "Engineering" },
   { id: "experience", label: "Experience" },
+  { id: "skills", label: "Skills" },
+  { id: "research", label: "Research" },
   { id: "contact", label: "Contact" },
 ];
 const IDS = STOPS.map((s) => s.id);

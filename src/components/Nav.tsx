@@ -9,8 +9,8 @@ const LINKS = [
   { id: "work", label: "Work" },
   { id: "engineering", label: "Engineering" },
   { id: "experience", label: "Experience" },
-  { id: "research", label: "Research" },
   { id: "skills", label: "Skills" },
+  { id: "research", label: "Research" },
   { id: "contact", label: "Contact" },
 ];
 

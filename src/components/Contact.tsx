@@ -13,7 +13,7 @@ export default function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="horizon relative overflow-hidden px-5 pb-20 pt-28 sm:px-10 md:pt-44">
       <div aria-hidden="true" className="finale" />
-      <p className="meta mb-6">05 / Contact</p>
+      <p className="meta mb-6">07 / Contact</p>
       <h2 id="contact-title" className="display slide text-[clamp(3rem,13vw,12.5rem)]">
         Let&rsquo;s build<span className="text-signal">.</span>
       </h2>

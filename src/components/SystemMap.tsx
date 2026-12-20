@@ -1,72 +1,26 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { affected, CALLS, SERVICES, SOURCES } from "@/lib/incident";
 
-type Controller = { set: (fault: string | null, investigating: boolean) => void; dispose: () => void };
+const spot = (id: string) => SERVICES.find((s) => s.id === id)!;
 
 /**
- * A working miniature of what Vesperyn does: break a service, watch the
- * evidence come in, get a likely cause. The 3D code loads after the page.
+ * A working miniature of what Vesperyn does: knock a pillar down, watch the
+ * agent gather evidence and fly to the likely cause.
  */
 export default function SystemMap() {
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const labels = useRef<Record<string, HTMLElement | null>>({});
-  const map = useRef<Controller | null>(null);
-  const [ready, setReady] = useState(false);
   const [fault, setFault] = useState<string | null>(null);
   const [step, setStep] = useState(0);
   const found = step >= SOURCES.length;
-  const service = SERVICES.find((s) => s.id === fault);
+  const service = fault ? spot(fault) : undefined;
   const knock = fault ? affected(fault) : [];
-
-  useEffect(() => {
-    const el = canvas.current;
-    if (!el) return;
-    let cancelled = false;
-    let wait = 0;
-    const start = async () => {
-      try {
-        const { mountSystemMap } = await import("@/lib/systemmap");
-        if (cancelled) return;
-        map.current = mountSystemMap(el, {
-          compact: window.matchMedia("(max-width: 900px), (pointer: coarse)").matches,
-          still: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-          place: (id, x, y) => {
-            const node = labels.current[id];
-            if (!node) return;
-            node.style.left = node.style.top = "0";
-            node.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-          },
-        });
-        setReady(true);
-      } catch {
-        /* no WebGL: the flat map of buttons still works */
-      }
-    };
-    // Wait until the page has loaded and the browser is idle.
-    const queue = () => {
-      wait = window.setTimeout(() => (window.requestIdleCallback ?? window.setTimeout)(() => void start()), 600);
-    };
-    if (document.readyState === "complete") queue();
-    else window.addEventListener("load", queue, { once: true });
-    return () => {
-      cancelled = true;
-      window.removeEventListener("load", queue);
-      window.clearTimeout(wait);
-      map.current?.dispose();
-      map.current = null;
-    };
-  }, []);
-
-  useEffect(() => {
-    map.current?.set(fault, Boolean(fault) && !found);
-  }, [fault, found, ready]);
+  const state = (id: string) => (id === fault ? "down" : knock.includes(id) ? "slow" : "ok");
 
   // One source of evidence at a time.
   useEffect(() => {
     if (!fault || found) return;
-    const t = window.setTimeout(() => setStep((s) => s + 1), 700);
+    const t = window.setTimeout(() => setStep((s) => s + 1), 800);
     return () => window.clearTimeout(t);
   }, [fault, step, found]);
 
@@ -75,48 +29,42 @@ export default function SystemMap() {
     setFault(id);
   };
 
+  // While searching the agent visits the others; then it settles on the cause.
+  const watch: [number, number] = !service ? [46, 48] : found ? service.at : SERVICES[(step + 1) % SERVICES.length].at;
+
   return (
-    <div className="system">
-      <div className="system-stage">
-        {!ready && (
-          <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className="system-lines">
-            {CALLS.map(([a, b]) => {
-              const [x1, y1] = SERVICES.find((s) => s.id === a)!.flat;
-              const [x2, y2] = SERVICES.find((s) => s.id === b)!.flat;
-              return <line key={a + b} x1={x1} y1={y1} x2={x2} y2={y2} />;
-            })}
-            {SERVICES.map((s) => (
-              <line key={s.id} x1={s.flat[0]} y1={s.flat[1]} x2={50} y2={16} />
+    <div className="grid items-center gap-8 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+      <div className="yard-stage">
+        <div className="yard">
+          <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+            {CALLS.map(([a, b]) => (
+              <line key={a + b} data-state={state(b)} x1={spot(a).at[0]} y1={spot(a).at[1]} x2={spot(b).at[0]} y2={spot(b).at[1]} />
             ))}
           </svg>
-        )}
-        <canvas ref={canvas} aria-hidden="true" className={`h-full w-full transition-opacity duration-1000 ${ready ? "opacity-100" : "opacity-0"}`} />
-        <span
-          ref={(el) => {
-            labels.current.agent = el;
-          }}
-          className="node-tag node-agent"
-          style={{ left: "50%", top: "16%" }}
-        >
-          Agent on a local LLM
-        </span>
-        {SERVICES.map((s) => (
-          <button
-            key={s.id}
-            type="button"
-            ref={(el) => {
-              labels.current[s.id] = el;
-            }}
-            onClick={() => inject(s.id)}
-            aria-label={`Break ${s.name}`}
-            data-state={s.id === fault ? "down" : knock.includes(s.id) ? "slow" : "ok"}
-            className="node-tag"
-            style={{ left: `${s.flat[0]}%`, top: `${s.flat[1]}%` }}
-          >
-            <i aria-hidden="true" />
-            {s.name}
-          </button>
-        ))}
+          {SERVICES.map((s) => (
+            <div
+              key={s.id}
+              className="pillar"
+              data-state={state(s.id)}
+              style={{ left: `${s.at[0]}%`, top: `${s.at[1]}%`, "--h": `${s.height}rem` } as CSSProperties}
+              onClick={() => inject(s.id)}
+            >
+              <i className="south" />
+              <i className="west" />
+              <i className="lid" />
+              <span className="upright">
+                <button type="button" aria-label={`Break ${s.name}`} className="node-tag">
+                  {s.name}
+                </button>
+              </span>
+            </div>
+          ))}
+          <div aria-hidden="true" className="eye" style={{ left: `${watch[0]}%`, top: `${watch[1]}%` }}>
+            <i />
+            <b />
+            <b />
+          </div>
+        </div>
       </div>
 
       <div className="console">
@@ -126,26 +74,20 @@ export default function SystemMap() {
             {service ? "Resolve" : "Break something"}
           </button>
         </div>
-        <ol className="meta mt-2 flex gap-4" aria-label="Evidence sources">
-          {SOURCES.map((s, i) => (
-            <li key={s} className={service && i < step ? "!text-signal" : ""}>
-              {s}
+        <ol className="mt-5" aria-label="Evidence gathered">
+          {SOURCES.map((source, i) => (
+            <li key={source} className="flex gap-4 border-t border-rule py-3">
+              <span className={`meta w-20 shrink-0 ${service && i < step ? "!text-signal" : ""}`}>{source}</span>
+              <span className="text-sm text-muted">{service && i < step ? service.evidence[i] : "\u2014"}</span>
             </li>
           ))}
         </ol>
-        <p role="status" className="mt-2 min-h-[3.2em] text-sm leading-relaxed">
-          {!service && <span className="text-muted">Click any service to break it and watch the fault get traced.</span>}
-          {service && !found && <span className="text-muted">{step ? service.evidence[step - 1] : `${service.name} is failing.`}</span>}
-          {service && found && (
-            <>
-              <strong className="font-semibold">
-                {service.name}: {service.cause.toLowerCase()}.
-              </strong>{" "}
-              <span className="text-muted">{service.evidence[1]}. {service.evidence[3]}.</span>
-            </>
-          )}
+        <p role="status" className="display mt-4 min-h-[3.2em] text-xl !normal-case !leading-snug">
+          {!service && <span className="text-muted">Click any pillar to break it.</span>}
+          {service && !found && <span className="text-muted">{service.name} is failing.</span>}
+          {service && found && `${service.name}: ${service.cause.toLowerCase()}.`}
         </p>
-        <p className="meta mt-1 !text-[0.625rem]">A scripted simulation of how Vesperyn works</p>
+        <p className="meta mt-4 !text-[0.625rem]">A scripted simulation of how Vesperyn works</p>
       </div>
     </div>
   );
