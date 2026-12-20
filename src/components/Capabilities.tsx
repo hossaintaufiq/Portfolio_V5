@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { PORTFOLIO_DATA } from "@/data/portfolioData";
 import { NAMES } from "@/data/projects";
 import { goTo } from "@/lib/nav";
@@ -12,12 +12,60 @@ const plain = (s: string) => s.toLowerCase().replace(/\.js\b/g, "").replace(/[^a
 
 const builtWith = (skill: string) => projects.filter((p) => p.technologies.some((t) => plain(t) === plain(skill)));
 
-/** Each discipline is an orbit; each skill can show where it has been used. */
+/** The line of light from the core to the chosen skill. */
+function Beam({ x, y }: { x: number; y: number }) {
+  return <line x1="50" y1="50" x2={x} y2={y} />;
+}
+
+/** Where the i-th of n skills sits on the tilted ring once it has turned by `turn` radians. */
+function place(i: number, n: number, turn: number) {
+  const angle = (i / n) * Math.PI * 2 - Math.PI / 2 + turn;
+  const near = (Math.sin(angle) + 1) / 2; // 0 at the back of the ring, 1 at the front
+  return {
+    x: +(50 + 42 * Math.cos(angle)).toFixed(3),
+    y: +(50 + 36 * Math.sin(angle)).toFixed(3),
+    scale: +(0.86 + 0.22 * near).toFixed(3),
+    fade: +(0.62 + 0.38 * near).toFixed(3),
+    front: Math.round(near * 10),
+  };
+}
+
+const vars = (at: ReturnType<typeof place>) =>
+  ({ "--x": `${at.x}%`, "--y": `${at.y}%`, "--s": at.scale, "--o": at.fade, "--z": at.front + 1 }) as CSSProperties;
+
+/** Each discipline is a system turning round a lit core; each skill can show where it has been used. */
 export default function Capabilities() {
   const [group, setGroup] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
   const current = skills[group];
   const used = picked ? builtWith(picked) : [];
+  const stage = useRef<HTMLDivElement>(null);
+  const [turn, setTurn] = useState(0);
+  const count = current.skills.length;
+  const chosen = picked ? current.skills.indexOf(picked) : -1;
+
+  // Turn slowly; hold still while someone is reaching for a skill, or has chosen one.
+  useEffect(() => {
+    const el = stage.current;
+    if (!el || chosen >= 0 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let frame = 0;
+    let last = 0;
+    let seen = false;
+    const io = new IntersectionObserver(([e]) => (seen = e.isIntersecting));
+    io.observe(el);
+    const tick = (now: number) => {
+      frame = window.requestAnimationFrame(tick);
+      const dt = last ? Math.min(now - last, 50) : 0;
+      last = now;
+      if (!seen || el.matches(":hover, :focus-within")) return;
+      setTurn((t) => t + dt * 0.00006);
+    };
+    frame = window.requestAnimationFrame(tick);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      io.disconnect();
+    };
+  }, [chosen]);
 
   return (
     <section id="skills" aria-label="Skills" className="px-5 py-20 sm:px-10 md:py-24">
@@ -42,31 +90,30 @@ export default function Capabilities() {
         ))}
       </div>
 
-      <div id="orbit" role="tabpanel" aria-label={current.name} className="orbit">
+      <div id="orbit" ref={stage} role="tabpanel" aria-label={current.name} className="orbit">
         <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
-          <ellipse cx="50" cy="50" rx="41" ry="40" />
-          <ellipse cx="50" cy="50" rx="41" ry="40" pathLength="400" className="lit" />
-          <ellipse cx="50" cy="50" rx="27" ry="25" />
+          <ellipse cx="50" cy="50" rx="48" ry="45" className="faint" />
+          <ellipse cx="50" cy="50" rx="42" ry="36" />
+          <ellipse cx="50" cy="50" rx="42" ry="36" pathLength="100" className="comet" />
+          <ellipse cx="50" cy="50" rx="27" ry="23" className="faint" />
+          {chosen >= 0 && <Beam {...place(chosen, count, turn)} />}
         </svg>
         <div className="orbit-core">
-          <p className="display text-4xl">{current.name}</p>
-          <p className="meta mt-3">{current.skills.length} skills</p>
+          <p className="display text-2xl">{current.name}</p>
+          <p className="meta mt-2">{count} skills</p>
         </div>
-        {current.skills.map((s, i) => {
-          const angle = (i / current.skills.length) * Math.PI * 2 - Math.PI / 2;
-          return (
-            <button
-              key={s}
-              type="button"
-              aria-pressed={picked === s}
-              onClick={() => setPicked(picked === s ? null : s)}
-              className="moon"
-              style={{ left: `${50 + 41 * Math.cos(angle)}%`, top: `${50 + 40 * Math.sin(angle)}%`, animationDelay: `${i * 40}ms` }}
-            >
-              {s}
-            </button>
-          );
-        })}
+        {current.skills.map((s, i) => (
+          <button
+            key={s}
+            type="button"
+            aria-pressed={picked === s}
+            onClick={() => setPicked(picked === s ? null : s)}
+            className="moon"
+            style={{ ...vars(place(i, count, turn)), animationDelay: `${i * 40}ms` }}
+          >
+            {s}
+          </button>
+        ))}
       </div>
 
       <div role="status" className="min-h-[5rem] border-t border-rule pt-5">
