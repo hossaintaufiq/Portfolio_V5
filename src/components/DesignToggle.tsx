@@ -31,7 +31,7 @@ export function DesignButton({ id }: { id: string }) {
       aria-expanded={open}
       aria-controls={`${id}-design`}
       onClick={() => (open ? window.dispatchEvent(new CustomEvent<Detail>(EVENT, { detail: { id, force: false } })) : showDesign(id, true))}
-      className="inline-flex items-center gap-2 border border-signal px-3.5 py-2 text-sm font-semibold text-signal hover:bg-signal/15"
+      className="pill"
     >
       <Network className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
       {open ? "Hide system design" : "System design"}

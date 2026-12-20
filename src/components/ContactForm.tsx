@@ -7,7 +7,7 @@ type Status = "idle" | "sending" | "sent" | "unavailable" | "error";
 type FieldErrors = Partial<Record<"name" | "email" | "message", string>>;
 
 const field =
-  "mt-2 block w-full border border-white/35 bg-white/10 px-4 py-3 text-base text-white placeholder:text-white/55 focus:border-white focus:bg-white/15 focus:outline-2 focus:outline-offset-2 focus:outline-white";
+  "mt-2 block w-full border-0 border-b border-white/25 bg-transparent px-0 py-3 text-base text-white placeholder:text-white/55 focus:border-[var(--signal)] focus:outline-2 focus:outline-offset-2 focus:outline-white";
 const label = "text-sm font-medium";
 const errorText = "mt-1.5 text-sm text-[#ffd9d9]";
 
@@ -172,7 +172,7 @@ export default function ContactForm({ email }: { email: string }) {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="inline-flex items-center gap-2.5 bg-white px-7 py-3.5 text-sm font-semibold text-[#1b2f9e] hover:bg-[#eef1ff] disabled:cursor-wait disabled:opacity-70"
+          className="inline-flex items-center gap-2.5 rounded-full bg-signal px-7 py-3.5 text-sm font-semibold text-paper hover:bg-ink disabled:cursor-wait disabled:opacity-70"
         >
           <Send className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
           {status === "sending" ? "Sending" : "Send message"}

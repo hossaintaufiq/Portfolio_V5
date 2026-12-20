@@ -3,7 +3,7 @@ import { ImageResponse } from "next/og";
 export const size = { width: 64, height: 64 };
 export const contentType = "image/png";
 
-// A monogram favicon in the site's ink and cobalt.
+// A monogram favicon in the site's obsidian and lime.
 export default function Icon() {
   return new ImageResponse(
     (
@@ -14,8 +14,8 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "linear-gradient(135deg, #2440d8, #16213a)",
-          color: "#ffffff",
+          background: "#07080a",
+          color: "#c8ff3d",
           fontSize: 30,
           fontWeight: 700,
           letterSpacing: -1,

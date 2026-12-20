@@ -10,7 +10,7 @@ export default function PaletteButton() {
       type="button"
       onClick={() => window.dispatchEvent(new Event(OPEN_PALETTE))}
       aria-label="Search and quick navigation"
-      className="inline-flex h-8 items-center gap-2 rounded-full border border-current/25 px-2.5 text-xs opacity-80 hover:opacity-100 lg:px-3"
+      className="inline-flex h-8 items-center gap-2 rounded-full border border-rule px-2.5 text-xs opacity-80 hover:opacity-100 lg:px-3"
     >
       <Search className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
       <span className="hidden lg:inline">Search</span>

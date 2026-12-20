@@ -263,19 +263,17 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "kia-bangladesh",
-      title: "KIA BANGLADESH & FEMUR PHYSIO",
-      flow: ["3D models and 2D-to-3D images", "Next.js sites", "Express API: booking, CMS, CRM", "SSLCommerz payments"],
+      title: "KIA BANGLADESH",
+      flow: ["3D models and 2D-to-3D images", "Next.js site", "Express API", "SSLCommerz payments"],
       points: [
-        "KIA Bangladesh: a Three.js 3D showroom with an in-house 2D-to-3D image engine.",
-        "Femur Physio: a clinic platform with booking, CMS and CRM.",
-        "Both take payments through SSLCommerz.",
+        "A Three.js 3D showroom with an in-house 2D-to-3D image engine.",
+        "Models built in Blender, choreographed with GSAP and Framer Motion.",
+        "Assets stored in Cloudflare R2 and served through the Cloudflare CDN.",
+        "Payments through SSLCommerz.",
       ],
-      links: [
-        { label: "KIA demo", href: "https://kia-bangladesh.vercel.app" },
-        { label: "Femur Physio", href: "https://www.femurphysio.com" },
-      ],
+      links: [{ label: "Live site", href: "https://kia-bangladesh.vercel.app" }],
       category: "AUTOMOTIVE PLATFORM",
-      subtitle: "A 3D car showroom and a clinic platform",
+      subtitle: "A 3D car showroom",
       problem:
         'A car showroom is something you want to see and turn around, not read about.',
       built:
@@ -283,7 +281,7 @@ export const PORTFOLIO_DATA = {
       result:
         'Live at kia-bangladesh.vercel.app.',
       description:
-        "Two client platforms: an immersive 3D site for KIA Bangladesh, built with Three.js, Blender and GSAP, and a booking, CMS and CRM platform for the Femur Physio clinic.",
+        "An immersive 3D site for KIA Bangladesh: a Three.js showroom built from Blender models and animated with GSAP, with SSLCommerz payments.",
       additional:
         "Assets are served through the Cloudflare CDN and stored in Cloudflare R2 for fast delivery.",
       technologies: [
@@ -298,9 +296,27 @@ export const PORTFOLIO_DATA = {
         "Cloudflare CDN",
         "Cloudflare R2",
         "PostgreSQL",
+        "SSLCommerz",
       ],
       liveUrl: "https://kia-bangladesh.vercel.app",
       githubUrl: "https://github.com/hossaintaufiq/kia_bangladesh",
+    },
+    {
+      id: "femur-physio",
+      title: "FEMUR PHYSIO",
+      flow: ["Patient website", "Appointment booking", "CMS and CRM", "SSLCommerz payments"],
+      points: [
+        "Appointment booking for a physiotherapy clinic.",
+        "A CMS for the clinic's content and a CRM for its patients.",
+        "Payments through SSLCommerz.",
+      ],
+      links: [{ label: "Live site", href: "https://www.femurphysio.com" }],
+      category: "HEALTHCARE PLATFORM",
+      subtitle: "A physiotherapy clinic platform",
+      description:
+        "A platform for the Femur Physio clinic in Uttara, Dhaka: appointment booking, content management and CRM, with SSLCommerz payments.",
+      technologies: ["Next.js", "Node.js", "Express.js", "SSLCommerz"],
+      liveUrl: "https://www.femurphysio.com",
     },
     {
       id: "shorborno-cloud",
