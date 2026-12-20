@@ -358,7 +358,7 @@ export function mountHero(canvas: HTMLCanvasElement, { compact, still }: { compa
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    const wide = w / h > 1.15 && w >= 900;
+    const wide = w / h > 1.15 && (w >= 900 || h <= 500);
     const half = Math.tan(THREE.MathUtils.degToRad(19));
     distance = wide ? Math.max(18.5, 15 / (half * camera.aspect)) : Math.min(40, 8.2 / (half * camera.aspect));
     const shift = wide && !exploring ? 0.265 : 0;

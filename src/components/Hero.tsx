@@ -49,6 +49,7 @@ export default function Hero() {
   useEffect(() => {
     scene.current?.explore(exploring);
     if (!exploring) return;
+    window.scrollTo({ top: 0 });
     const key = (e: KeyboardEvent) => e.key === "Escape" && setExploring(false);
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);

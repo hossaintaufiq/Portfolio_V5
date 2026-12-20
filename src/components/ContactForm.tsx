@@ -7,7 +7,7 @@ type Status = "idle" | "sending" | "sent" | "unavailable" | "error";
 type FieldErrors = Partial<Record<"name" | "email" | "message", string>>;
 
 const field =
-  "mt-2 block w-full border-0 border-b border-white/25 bg-transparent px-0 py-3 text-base text-white placeholder:text-white/55 focus:border-[var(--signal)] focus:outline-2 focus:outline-offset-2 focus:outline-white";
+  "mt-2 block w-full border border-white/30 bg-black/40 px-4 py-3 text-base text-white placeholder:text-white/55 hover:border-white/55 focus:border-[var(--signal)] focus:outline-2 focus:outline-offset-2 focus:outline-[var(--signal)] aria-[invalid=true]:border-[#ff8a82]";
 const label = "text-sm font-medium";
 const errorText = "mt-1.5 text-sm text-[#ffd9d9]";
 
@@ -75,7 +75,7 @@ export default function ContactForm({ email }: { email: string }) {
 
   if (status === "sent") {
     return (
-      <div role="status" className="border border-white/35 bg-white/10 p-8">
+      <div role="status" className="form-card">
         <CheckCircle2 className="h-8 w-8" strokeWidth={1.5} aria-hidden="true" />
         <p className="mt-4 font-serif text-3xl font-medium">Message sent.</p>
         <p className="mt-2 max-w-[44ch] leading-relaxed text-white/85">
@@ -93,7 +93,7 @@ export default function ContactForm({ email }: { email: string }) {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate aria-describedby="contact-status" className="space-y-6">
+    <form onSubmit={onSubmit} noValidate aria-describedby="contact-status" className="form-card space-y-6">
       <div>
         <label htmlFor="cf-name" className={label}>
           Your name
@@ -172,7 +172,7 @@ export default function ContactForm({ email }: { email: string }) {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="inline-flex items-center gap-2.5 rounded-full bg-signal px-7 py-3.5 text-sm font-semibold text-paper hover:bg-ink disabled:cursor-wait disabled:opacity-70"
+          className="pill pill-solid disabled:cursor-wait disabled:opacity-70"
         >
           <Send className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
           {status === "sending" ? "Sending" : "Send message"}

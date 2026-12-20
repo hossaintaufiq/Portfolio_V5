@@ -89,7 +89,7 @@ export default function ChatGuide() {
           role="dialog"
           aria-label="Portfolio guide"
           onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
-          className="absolute bottom-16 right-0 flex h-[min(34rem,calc(100dvh-7rem))] w-[calc(100vw-2rem)] max-w-[24rem] flex-col overflow-hidden border border-rule bg-[var(--arch-node)] text-ink shadow-[0_30px_70px_-20px_rgba(0,0,0,0.8)]"
+          className="absolute bottom-16 right-0 flex h-[min(34rem,calc(100dvh-5.5rem))] w-[calc(100vw-2rem)] max-w-[24rem] flex-col overflow-hidden border border-rule bg-[var(--arch-node)] text-ink shadow-[0_30px_70px_-20px_rgba(0,0,0,0.8)]"
         >
           <div className="flex items-center justify-between border-b border-rule bg-[var(--page-b)] px-4 py-3">
             <div className="flex items-center gap-3">
@@ -177,7 +177,7 @@ export default function ChatGuide() {
           </div>
 
           {chips.length > 0 && !typing && (
-            <div className="flex flex-wrap gap-2 border-t border-rule px-4 py-3">
+            <div className="flex flex-wrap gap-2 border-t border-rule px-4 py-3 [@media(max-height:500px)]:flex-nowrap [@media(max-height:500px)]:overflow-x-auto [@media(max-height:500px)]:whitespace-nowrap [@media(max-height:500px)]:py-2 [&>*]:shrink-0">
               {chips.map((c) => (
                 <button
                   key={c}
