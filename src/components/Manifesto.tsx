@@ -12,7 +12,7 @@ const FACTS = [
 
 export default function Manifesto() {
   return (
-    <section id="about" aria-label="About" className="relative px-5 py-28 sm:px-10 md:py-44">
+    <section id="about" aria-label="About" className="relative px-5 py-20 sm:px-10 md:py-28">
       <p className="meta mb-10">About</p>
       <p className="display words max-w-[22ch] text-[clamp(1.7rem,4.6vw,4.2rem)] !leading-[1.12] !normal-case">
         {SENTENCE.split(" ").map((w, i) => (
@@ -22,7 +22,7 @@ export default function Manifesto() {
         ))}
       </p>
 
-      <div className="mt-24 grid gap-x-10 gap-y-14 lg:grid-cols-12">
+      <div className="mt-16 grid gap-x-10 gap-y-14 lg:grid-cols-12">
         <figure className="portrait lg:col-span-5">
           <div className="relative aspect-[4/5] overflow-hidden">
             <Image src="/studio.webp" alt="Taufiq seated in a studio, being filmed" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover object-[58%_40%]" />

@@ -8,7 +8,10 @@ export default function Chapter({ index, title, note }: { index: string; title: 
         <span>{index}</span>
         <span className="max-w-[34ch] text-right">{note}</span>
       </div>
-      <h2 className="display mt-8 text-[clamp(2.4rem,9vw,8rem)]">{title}</h2>
+      <h2 className="display mt-8 text-[clamp(2.4rem,8.4vw,7.5rem)]">
+        {title}
+        <i aria-hidden="true" className="dot" />
+      </h2>
     </header>
   );
 }

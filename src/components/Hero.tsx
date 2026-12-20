@@ -1,54 +1,120 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { ArrowRight, Mouse, Play, X } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolioData";
-import Universe from "./Universe";
+
+type Scene = { ready: Promise<void>; explore: (on: boolean) => void; dispose: () => void };
 
 export default function Hero() {
-  const { email, availability, location } = PORTFOLIO_DATA.identity;
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const scene = useRef<Scene | null>(null);
+  const [live, setLive] = useState(false);
+  const [exploring, setExploring] = useState(false);
+
+  // A still of the scene shows at once; the 3D loads once the browser is idle.
+  useEffect(() => {
+    const el = canvas.current;
+    if (!el) return;
+    let cancelled = false;
+    let wait = 0;
+    const start = async () => {
+      try {
+        const { mountHero } = await import("@/lib/heroscene");
+        if (cancelled) return;
+        scene.current = mountHero(el, {
+          compact: window.matchMedia("(max-width: 900px), (pointer: coarse)").matches,
+          still: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+        });
+        await scene.current.ready;
+        if (!cancelled) setLive(true);
+      } catch {
+        /* no capable GPU: the still stays */
+      }
+    };
+    const queue = () => {
+      wait = window.setTimeout(() => (window.requestIdleCallback ?? window.setTimeout)(() => void start()), 400);
+    };
+    if (document.readyState === "complete") queue();
+    else window.addEventListener("load", queue, { once: true });
+    return () => {
+      cancelled = true;
+      window.removeEventListener("load", queue);
+      window.clearTimeout(wait);
+      scene.current?.dispose();
+      scene.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    scene.current?.explore(exploring);
+    if (!exploring) return;
+    const key = (e: KeyboardEvent) => e.key === "Escape" && setExploring(false);
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [exploring]);
+
   return (
-    <section id="top" className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden">
-      <div aria-hidden="true" className="grid-floor" />
-      <Universe />
+    <section id="top" data-exploring={exploring} className="hero">
+      <div aria-hidden="true" className="hero-scene">
+        <picture>
+          <source media="(max-width: 899px)" srcSet="/hero-poster-tall.webp" />
+          <img src="/hero-poster.webp" alt="" fetchPriority="high" className="h-full w-full object-cover" />
+        </picture>
+        <canvas ref={canvas} className={`absolute inset-0 h-full w-full transition-opacity duration-[1400ms] ${live ? "opacity-100" : "opacity-0"}`} />
+      </div>
+      <div aria-hidden="true" className="hero-shade" />
 
-      <p className="meta absolute left-5 top-24 flex items-center gap-2.5 sm:left-10">
-        <span aria-hidden="true" className="h-1.5 w-1.5 bg-signal" />
-        {availability}
-      </p>
-      <p className="meta absolute right-5 top-24 hidden text-right sm:right-10 md:block">
-        {location}
-        <br />
-        23.81° N, 90.41° E
-      </p>
-
-      <div className="hero-copy relative px-5 pb-10 sm:px-10">
-        <h1 className="display hero-title">
+      <div className="hero-body hero-ui">
+        <h1 className="hero-title">
           <span className="line">
             <span>I build</span>
           </span>
-          <span className="line indent">
-            <span className="outline">intelligent</span>
+          <span className="line">
+            <span>intelligent</span>
           </span>
           <span className="line">
             <span>
-              systems<em>.</em>
+              systems<em aria-hidden="true" />
             </span>
           </span>
         </h1>
-
-        <div className="mt-10 grid gap-6 border-t border-rule pt-6 md:grid-cols-[1.1fr_1.4fr_auto] md:items-end md:pr-20">
-          <p className="meta !text-ink">Backend AI Engineer · Distributed Systems · Applied AI</p>
-          <p className="max-w-[46ch] text-sm leading-relaxed text-muted">
-            Now building a self-hosted AI speaking examiner at Edumax, and leading a 15-person team at Softlligence
-            Technologies, which I founded.
-          </p>
-          <div className="flex gap-3">
-            <a href="#work" data-magnetic className="pill pill-solid">
-              Enter the work
+        <p className="hero-role">Backend AI Engineer · Distributed Systems / Applied AI</p>
+        <p className="hero-blurb">Engineering intelligent products, scalable backend systems, and applied AI experiences.</p>
+        <ul className="hero-actions">
+          <li>
+            <button type="button" onClick={() => setExploring(true)} disabled={!live}>
+              <span className="orb" aria-hidden="true">
+                <Play className="h-3.5 w-3.5" />
+              </span>
+              Explore the universe
+            </button>
+          </li>
+          <li>
+            <a href="#work">
+              View selected work <ArrowRight className="h-3.5 w-3.5 text-signal" aria-hidden="true" />
             </a>
-            <a href={`mailto:${email}`} data-magnetic className="pill">
-              Email
-            </a>
-          </div>
-        </div>
+          </li>
+          <li>
+            <a href="#contact">Contact</a>
+          </li>
+        </ul>
       </div>
+
+      <div className="hero-foot hero-ui">
+        <a href="#about" className="flex min-h-11 items-center gap-4">
+          <Mouse className="h-6 w-6" strokeWidth={1.25} aria-hidden="true" />
+          Scroll to explore
+        </a>
+        <p className="hidden sm:block">{PORTFOLIO_DATA.identity.location} · Code · Build · Innovate</p>
+      </div>
+
+      {exploring && (
+        <button type="button" autoFocus onClick={() => setExploring(false)} className="hero-exit">
+          <X className="h-4 w-4" aria-hidden="true" />
+          Back to intro
+        </button>
+      )}
     </section>
   );
 }

@@ -100,16 +100,17 @@ function Head({ p, n }: { p: Project; n: string }) {
  * Screens on one side, the story on the other, swapping sides from one project
  * to the next. Stacked, it reads title, screens, details.
  */
-function Stage({ p, n, className = "", title, backdrop }: { p: Project; n: string; className?: string; title: ReactNode; backdrop?: ReactNode }) {
-  const flip = Number(n) % 2 === 0;
+function Stage({ p, n }: { p: Project; n: number }) {
+  const flip = n % 2 === 0;
   const text = flip ? "lg:col-start-1" : "lg:col-start-8";
   return (
-    <article id={p.id} className={`project relative overflow-hidden px-5 py-20 sm:px-10 md:py-28 ${className}`}>
-      {backdrop}
+    <article id={p.id} className={`project stage relative overflow-hidden px-5 py-20 sm:px-10 md:py-28 ${flip ? "stage-flip" : ""}`}>
       <div className="relative mx-auto max-w-[90rem]">
-        <Head p={p} n={n} />
+        <Head p={p} n={String(n).padStart(2, "0")} />
         <div className="mt-10 grid gap-y-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-12">
-          <div className={`min-w-0 lg:col-span-5 lg:row-start-1 ${text}`}>{title}</div>
+          <div className={`min-w-0 lg:col-span-5 lg:row-start-1 ${text}`}>
+            <h3 className={title}>{TITLES[p.id] ?? name(p)}</h3>
+          </div>
           <div className={`reveal min-w-0 lg:col-span-7 lg:row-span-2 lg:row-start-1 ${flip ? "lg:col-start-6" : "lg:col-start-1"}`}>
             <Screens name={name(p)} shots={SHOTS[p.id]} />
           </div>
@@ -123,67 +124,32 @@ function Stage({ p, n, className = "", title, backdrop }: { p: Project; n: strin
   );
 }
 
-const NODES = [
-  [8, 22], [22, 8], [31, 34], [16, 58], [38, 72], [52, 48], [61, 16], [70, 66], [84, 38], [93, 78], [47, 90], [90, 10],
-];
-const EDGES = [
-  [0, 1], [0, 2], [2, 3], [2, 5], [3, 4], [4, 5], [5, 6], [5, 7], [6, 8], [7, 8], [8, 9], [4, 10], [6, 11], [7, 10],
-];
+const title = "display text-[clamp(2.1rem,3.6vw,3.5rem)]";
 
-/** A transaction graph behind Corvexa. */
-const graph = (
-  <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className="graph">
-    {EDGES.map(([a, b]) => (
-      <line key={`${a}-${b}`} x1={NODES[a][0]} y1={NODES[a][1]} x2={NODES[b][0]} y2={NODES[b][1]} />
-    ))}
-    {NODES.map(([x, y], i) => (
-      <path key={i} d={`M${x} ${y}h0`} className={i % 5 === 2 ? "hot" : ""} />
-    ))}
-  </svg>
-);
-
-const title = "display text-[clamp(2rem,3.3vw,3.1rem)]";
-
-/* Each project keeps its own ground and title setting. */
-const STAGES: Record<string, Omit<Parameters<typeof Stage>[0], "p" | "n">> = {
-  vesperyn: {
-    title: <h3 className={title}>Vesperyn</h3>,
-    backdrop: <div aria-hidden="true" className="radar" />,
-  },
-  corvexa: {
-    className: "bg-[var(--page-b)]",
-    title: <h3 className={title}>Corvexa</h3>,
-    backdrop: graph,
-  },
-  "softlligence-cloud": {
-    className: "blueprint",
-    title: (
-      <h3 className={title}>
-        Softlligence <span className="outline block">Cloud</span>
-      </h3>
-    ),
-  },
-  "kia-bangladesh": {
-    title: <h3 className={title}>KIA Bangladesh</h3>,
-  },
-  "femur-physio": {
-    className: "bg-[var(--page-b)]",
-    title: (
-      <h3 className={title}>
-        Femur <span className="outline">Physio</span>
-      </h3>
-    ),
-  },
+const TITLES: Record<string, ReactNode> = {
+  vesperyn: "Vesperyn",
+  corvexa: "Corvexa",
+  "softlligence-cloud": (
+    <>
+      Softlligence <span className="outline block">Cloud</span>
+    </>
+  ),
+  "kia-bangladesh": "KIA Bangladesh",
+  "femur-physio": (
+    <>
+      Femur <span className="outline">Physio</span>
+    </>
+  ),
 };
 
 export default function Work() {
   return (
     <section id="work" aria-label="Selected work">
       <div className="px-5 sm:px-10">
-        <Chapter index="Work" title={<>Five selected<br />projects</>} note="Each one stands on its own. Open the engineering notes to see how it works." />
+        <Chapter index="02 / Work" title={<>Five selected<br />projects</>} note="Each one stands on its own. Open the engineering notes to see how it works." />
       </div>
       {featuredProjects.map((p, i) => (
-        <Stage key={p.id} p={p} n={String(i + 1).padStart(2, "0")} {...STAGES[p.id]} />
+        <Stage key={p.id} p={p} n={i + 1} />
       ))}
     </section>
   );

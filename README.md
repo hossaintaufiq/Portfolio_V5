@@ -10,7 +10,7 @@ Backend AI Engineer · Distributed Systems · Applied AI
 
 <br />
 
-![The opening screen: large editorial headline beside a metal orbital structure](docs/hero.jpg)
+![The opening screen: large headline beside a floating monolith](docs/hero.jpg)
 
 </div>
 
@@ -26,31 +26,21 @@ Backend AI Engineer · Distributed Systems · Applied AI
 
 ## The idea
 
-**An engineering universe.** A backend engineer's work is mostly invisible: services, queues, data models and the links between them. The site makes that structure the visual language. A solid core sits inside a wire shell, smaller bodies travel on fixed orbits around it, and a floor grid runs to the horizon. It reads as a system before a single word is read.
-
-The goal is a portfolio that feels like an opening scene and still works as a document a recruiter can scan.
+**An engineering universe.** The opening screen is a real-time 3D scene: a monolith of concrete hangs over a wet stone plain, a doorway of light cut into it, rocks adrift and one figure looking up. It frames the work as something being built at scale. The rest of the site carries the same evening light, type and lime accent downward.
 
 ## Design theory
 
-### 1. One focal point per screen
+| Principle | How it is applied |
+| --- | --- |
+| One focal point per screen | The monolith, a project name, a screenshot or a number |
+| Scale for hierarchy | Tenor Sans, thin and uppercase, far larger than anything around it |
+| Three type voices | Tenor Sans for display, Manrope for reading, JetBrains Mono for data |
+| Two lights | Warm ember for atmosphere, electric lime only for what you can act on |
+| Wayfinding | A clear top bar, plus a numbered index on wide screens |
+| Show the real product | Screenshots are flat, whole and beside the facts about them, one at a time with arrows or a swipe |
+| Motion with a job | The camera follows the pointer; scrolling reveals; reduced motion stops it all |
 
-Attention is limited, so each screen has one dominant element: the headline, a project name, a screenshot or a number. Everything else steps back through size, weight and colour.
-
-### 2. Hierarchy through contrast of scale
-
-There are three type voices, and the jump between them is deliberately large. Sizes are fluid (`clamp()`), so the relationship survives from a phone to a wide monitor.
-
-| Role | Typeface | Why |
-| --- | --- | --- |
-| Display | **Syne**, bold, uppercase, tight tracking | Wide, unusual letterforms give the headlines a character of their own |
-| Body | **Manrope** | Open and even, comfortable for long reading on dark ground |
-| Metadata | **JetBrains Mono**, small, spaced | Marks dates, categories and stacks as data, apart from prose |
-
-Outlined letters sit beside solid ones (*intelligent*, *Cloud*, *Physio*) to create a second level of emphasis without adding a colour.
-
-### 3. Restrained colour
-
-The page is almost entirely neutral. The accent is kept for what needs the eye: status, focus rings, the active link and primary actions.
+### Colour
 
 | Token | Value | Use | Contrast on obsidian |
 | --- | --- | --- | --- |
@@ -60,44 +50,18 @@ The page is almost entirely neutral. The accent is kept for what needs the eye: 
 | Steel | `#929aa3` | Secondary text | 7.0 : 1 |
 | Electric lime | `#c8ff3d` | Accent | 17.0 : 1 |
 
-The text colours clear the WCAG AAA level of 7 : 1 on the ground colour. One section, the Softlligence drawing sheet, inverts to ice white (16.6 : 1) as a deliberate change of room in a long dark scroll.
-
-### 4. Asymmetry and breathing room
-
-Lines are indented, selected projects swap sides from one to the next, and layouts change from section to section: a type wall, an alternating gallery, a ledger, a sideways track, a seven-and-five column grid. Fine one-pixel rules hold the composition together, so it can be irregular without feeling loose. Generous spacing tells the reader where one idea ends.
-
-### 5. Motion with a job
-
-| Motion | What it tells the reader |
-| --- | --- |
-| Headline lines rise on load | Where to start |
-| Orbits follow the pointer gently | The scene has depth and responds |
-| Words light up as you scroll | Reading pace through the introduction |
-| Screenshots rise into view | A new project has begun |
-| Disciplines pass sideways | These are one continuous stack |
-| Progress line under the navigation | How far you are |
-
-Scroll effects use native CSS scroll-driven animations, so they run without a scroll listener. Browsers that lack them show the same content, still. With *reduced motion* switched on, animation stops entirely.
-
-### 6. Show the real product
-
-Screenshots are captures of running software, never mock-ups. They are shown flat, whole and large, beside the facts about them, because a tilted or cropped interface cannot be read.
-
-![A selected project: screenshots on the left, details on the right](docs/work.jpg)
-
 ## The story, section by section
 
-| Order | Section | Treatment |
-| --- | --- | --- |
-| 1 | Opening | 3D orbital scene, layered headline |
-| 2 | About | One large sentence, studio photograph, four figures |
-| 3 | Five selected projects | Screenshot and details, swapping sides |
-| 4 | Also built | An index of rows that open in place |
-| 5 | Experience | Years hold still while each role scrolls past |
-| 6 | Capabilities | Pinned horizontal track on large screens, grid elsewhere |
-| 7 | Research | An uneven editorial grid |
-| 8 | Education and background | Oversized results, compact lists |
-| 9 | Contact | A lime horizon, direct links and a form |
+| Section | Treatment |
+| --- | --- |
+| Intro | 3D monolith scene with an explore mode |
+| About | One large sentence, studio photograph, four figures |
+| Work | Five selected projects, screenshot and details swapping sides, then an archive |
+| Engineering | A simulated system you can break, traced as Vesperyn would |
+| Experience | Short summaries, detail on request |
+| Capabilities | Pinned horizontal track on large screens, grid elsewhere |
+| Research and background | An uneven editorial grid and oversized results |
+| Contact | The opening scene again, behind direct links and a form |
 
 ## Selected projects
 
@@ -109,42 +73,17 @@ Screenshots are captures of running software, never mock-ups. They are shown fla
 | 04 | **KIA Bangladesh** | A 3D car showroom built with Three.js |
 | 05 | **Femur Physio** | A clinic platform with booking, CMS and CRM |
 
-![The Softlligence Cloud project on its ice-white drawing sheet](docs/project.jpg)
-
-Each project can be opened to show how it works, the decisions behind it and, where one is drawn, an interactive system design diagram.
+![A selected project: screenshots beside their details](docs/work.jpg)
 
 ## Engineering
 
 **Stack:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Three.js, Lucide and Simple Icons.
 
-### Performance
-
-- The page is statically rendered. All content is readable before the 3D code arrives.
-- Three.js is imported dynamically, in its own chunk.
-- The scene draws only while the opening screen is visible.
-- Phones get fewer particles (350 instead of 1,100), a lower pixel ratio and no antialiasing.
-- Images are served through `next/image` at the size they are shown.
-
-```mermaid
-flowchart LR
-  A[Static HTML and CSS] --> B[Readable page]
-  B --> C[Load Three.js]
-  C -->|WebGL available| D[3D scene]
-  C -->|No WebGL| E[Drawn orbit rings]
-```
-
-### Accessibility
-
-- Semantic headings and landmarks, a skip link and visible focus rings.
-- Full keyboard use, including a command palette (`Ctrl` / `⌘` + `K`).
-- The 3D canvas is decorative and hidden from screen readers.
-- Reduced-motion preference is respected.
-
-### Extras
-
-- **Command palette** to jump to any section or project.
-- **Portfolio guide**, a small assistant that answers questions from the site's own data.
-- **Contact form** with validation, a honeypot field, basic rate limiting and email delivery through Resend.
+- A still of the hero shows at once; Three.js loads after the page, once the browser is idle.
+- The scene is generated in code, with no model or texture files.
+- It draws at 30 frames a second, only while on screen, with fewer objects on phones.
+- Without a capable GPU the still remains and the system map becomes a flat, clickable diagram.
+- Semantic headings, a skip link, visible focus, a keyboard command palette (`Ctrl` / `⌘` + `K`).
 
 ## Run it locally
 
@@ -183,7 +122,9 @@ src/
     projects.ts        which projects are selected, and their screenshots
     architectures.ts   system design diagrams
   lib/
-    universe.ts        the Three.js scene
+    heroscene.ts       the opening 3D scene
+    systemmap.ts       the 3D system map
+    incident.ts        services and scripted findings for the system map
     guide.ts           answers for the portfolio guide
 public/
   projects/       product screenshots

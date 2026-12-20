@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Manrope, Syne } from "next/font/google";
+import { JetBrains_Mono, Manrope, Tenor_Sans } from "next/font/google";
 import "./globals.css";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import { PORTFOLIO_DATA } from "@/data/portfolioData";
 
-const display = Syne({ variable: "--font-display", subsets: ["latin"] });
 const body = Manrope({ variable: "--font-body", subsets: ["latin"] });
 const mono = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin"] });
+const hero = Tenor_Sans({ variable: "--font-display", weight: "400", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -68,7 +68,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
+    <html lang="en" className={`${body.variable} ${mono.variable} ${hero.variable}`}>
       <body className="min-h-screen bg-paper text-ink font-sans antialiased">
         <script
           type="application/ld+json"

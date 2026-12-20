@@ -71,11 +71,6 @@ export interface VolunteerItem {
   tags?: string[];
 }
 
-export interface SkillCategory {
-  name: string;
-  categoryCode: string;
-  skills: string[];
-}
 
 export const PORTFOLIO_DATA = {
   identity: {

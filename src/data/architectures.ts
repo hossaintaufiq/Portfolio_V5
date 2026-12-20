@@ -24,7 +24,7 @@ export type Glyph =
   | "database"
   | "layers";
 
-export type ArchZone = {
+type ArchZone = {
   x: number;
   y: number;
   w: number;
@@ -50,7 +50,7 @@ export type ArchNode = {
   h?: number;
 };
 
-export type ArchEdge = {
+type ArchEdge = {
   from: string;
   to: string;
   d: string;

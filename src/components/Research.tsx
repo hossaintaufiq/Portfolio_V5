@@ -36,19 +36,17 @@ export default function Research() {
                 {r.institution}
                 {r.supervisor ? ` / Supervised by ${r.supervisor}` : ""}
               </p>
-              <p className="mt-6 leading-relaxed text-muted">{r.description}</p>
-              {r.findings && (
-                <details className="mt-4">
-                  <summary className="meta min-h-11 cursor-pointer content-center !text-ink">What it found</summary>
-                  <ul className="mt-2 space-y-3 text-sm leading-relaxed text-muted">
-                    {r.findings.map((f) => (
+              <details className="mt-4">
+                  <summary className="meta min-h-11 cursor-pointer content-center !text-signal">About this work</summary>
+                  <p className="mt-2 leading-relaxed text-muted">{r.description}</p>
+                  <ul className="mt-4 space-y-3 text-sm leading-relaxed text-muted">
+                    {r.findings?.map((f) => (
                       <li key={f} className="border-l border-signal pl-4">
                         {f}
                       </li>
                     ))}
                   </ul>
                 </details>
-              )}
               {r.disclaimer && <p className="mt-4 text-xs text-muted">{r.disclaimer}</p>}
               {link && (
                 <a href={link.href} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-1 text-sm text-signal underline underline-offset-4">
