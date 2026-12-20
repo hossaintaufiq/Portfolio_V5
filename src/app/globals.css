@@ -471,29 +471,116 @@ body:has(.hero[data-exploring="true"]) .nav {
   }
 }
 
-/* ------------------------------- system map ------------------------------- */
+/* ------------------------------ monolith yard ----------------------------- */
 
-.system {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  align-self: stretch;
-}
-.system-stage {
+.yard-stage {
+  --side: min(31rem, 60vw);
   position: relative;
-  flex: 1;
-  min-height: 19rem;
+  height: calc(var(--side) * 0.8 + 6rem);
+  perspective: 1600px;
 }
-.system-stage canvas,
-.system-lines {
+.yard {
+  position: absolute;
+  top: 58%;
+  left: 50%;
+  width: var(--side);
+  height: var(--side);
+  transform: translate(-50%, -50%) rotateX(56deg) rotateZ(-45deg);
+  transform-style: preserve-3d;
+  background-image: linear-gradient(var(--rule) 1px, transparent 1px), linear-gradient(90deg, var(--rule) 1px, transparent 1px),
+    radial-gradient(closest-side, rgba(var(--ember), 0.16), transparent);
+  background-size: 12.5% 12.5%, 12.5% 12.5%, 100% 100%;
+}
+.yard svg {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  overflow: visible;
 }
-.system-lines line {
-  stroke: var(--rule);
+.yard line {
+  stroke: var(--signal);
+  stroke-width: 2;
+  stroke-dasharray: 3 9;
   vector-effect: non-scaling-stroke;
+  animation: flow 1s linear infinite;
+}
+.yard line[data-state="slow"] {
+  stroke: #ffb547;
+  animation-duration: 3s;
+}
+.yard line[data-state="down"] {
+  stroke: #ff5a4f;
+  animation: none;
+}
+@keyframes flow {
+  to { stroke-dashoffset: -24; }
+}
+
+/* A block of stone: a lid and the two faces that look toward us. */
+.pillar {
+  --w: calc(var(--side) * 0.11);
+  --h: 4rem;
+  --seam: var(--signal);
+  position: absolute;
+  width: var(--w);
+  height: var(--w);
+  translate: -50% -50%;
+  transform-style: preserve-3d;
+  cursor: pointer;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.pillar:hover {
+  transform: translateZ(0.6rem);
+}
+.pillar > i {
+  position: absolute;
+  border: 1px solid rgba(237, 241, 242, 0.14);
+}
+.pillar .lid {
+  inset: 0;
+  transform: translateZ(var(--h));
+  background: linear-gradient(135deg, #8d8780, #4a4642);
+  box-shadow: inset 0 0 0 2px var(--seam), 0 0 24px -4px var(--seam);
+}
+.pillar .south {
+  bottom: 0;
+  left: 0;
+  width: var(--w);
+  height: var(--h);
+  transform-origin: bottom;
+  transform: rotateX(-90deg);
+  background: linear-gradient(90deg, transparent 46%, var(--seam) 48% 52%, transparent 54%), linear-gradient(#57524d, #1b1a1b);
+}
+.pillar .west {
+  top: 0;
+  left: 0;
+  width: var(--h);
+  height: var(--w);
+  transform-origin: left;
+  transform: rotateY(-90deg);
+  background: linear-gradient(90deg, #100f11, #35322f);
+}
+.pillar[data-state="slow"] {
+  --seam: #ffb547;
+}
+.pillar[data-state="down"] {
+  --seam: #ff5a4f;
+  --h: 1.6rem !important;
+  animation: shake 0.4s linear 3;
+}
+@keyframes shake {
+  25% { margin-left: -4px; }
+  75% { margin-left: 4px; }
+}
+
+/* Stands a label upright again, facing the reader. */
+.upright {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--h) + 1.6rem)) rotateZ(45deg) rotateX(-56deg);
 }
 .node-tag {
   position: absolute;
@@ -502,61 +589,265 @@ body:has(.hero[data-exploring="true"]) .nav {
   translate: -50% -50%;
   align-items: center;
   gap: 0.45rem;
-  padding: 0 0.65rem;
+  padding: 0 0.6rem;
   border: 1px solid var(--rule);
-  border-radius: 999px;
-  background: rgba(7, 8, 10, 0.82);
+  background: rgba(7, 8, 10, 0.88);
   font: 500 0.625rem var(--font-mono), monospace;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   white-space: nowrap;
-}
-button.node-tag {
   cursor: pointer;
-  transition: border-color 0.2s, color 0.2s;
 }
-button.node-tag::after {
+.node-tag::before {
   content: "";
-  position: absolute;
-  inset: -8px -2px;
-}
-button.node-tag:hover {
-  border-color: var(--signal);
-}
-.node-tag i {
   width: 6px;
   height: 6px;
-  border-radius: 50%;
-  background: var(--signal);
+  background: var(--seam);
 }
-.node-tag[data-state="down"] {
+.pillar[data-state="down"] .node-tag {
   border-color: #ff5a4f;
   color: #ff8a82;
 }
-.node-tag[data-state="down"] i {
-  background: #ff5a4f;
+@media (max-width: 639px) {
+  .node-tag {
+    padding: 0 0.35rem;
+    font-size: 0.5625rem;
+    letter-spacing: 0;
+  }
 }
-.node-tag[data-state="slow"] i {
-  background: #ffb547;
+
+/* The agent: a small floating block that goes to whatever it is examining. */
+.eye {
+  position: absolute;
+  width: calc(var(--side) * 0.09);
+  height: calc(var(--side) * 0.09);
+  translate: -50% -50%;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  transition: left 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), top 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.node-agent {
-  color: var(--muted);
+.eye b {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--signal);
+  background: rgba(200, 255, 61, 0.14);
+  box-shadow: 0 0 30px -2px var(--signal);
+  transform: translateZ(10rem);
 }
+.eye b + b {
+  transform: translateZ(10.7rem) rotateZ(45deg) scale(0.6);
+}
+.eye i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10rem;
+  height: 2px;
+  transform-origin: left;
+  transform: rotateY(-90deg);
+  background: linear-gradient(90deg, transparent, var(--signal));
+}
+
 .console {
   border-top: 1px solid var(--rule);
   padding-top: 0.75rem;
 }
 .console-action {
-  min-height: 36px;
+  min-height: 40px;
   cursor: pointer;
   border: 1px solid var(--signal);
-  border-radius: 999px;
-  padding: 0 0.9rem;
+  padding: 0 1rem;
   color: var(--signal) !important;
 }
 .console-action:hover {
   background: var(--signal);
   color: #07080a !important;
+}
+
+/* ------------------------------- skill orbit ------------------------------ */
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--rule);
+}
+.tab {
+  min-height: 48px;
+  padding: 0 1rem;
+  cursor: pointer;
+  border-bottom: 1px solid transparent;
+  margin-bottom: -1px;
+  color: var(--muted);
+  transition: color 0.2s, border-color 0.2s;
+}
+.tab:hover {
+  color: var(--ink);
+}
+.tab[aria-selected="true"] {
+  border-color: var(--signal);
+  color: var(--ink);
+}
+.orbit {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 2rem 0;
+}
+.moon {
+  min-height: 44px;
+  padding: 0 1rem;
+  cursor: pointer;
+  border: 1px solid var(--rule);
+  background: var(--page-a);
+  font-size: 0.875rem;
+  white-space: nowrap;
+  animation: arrive 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  transition: border-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+.moon:hover,
+.moon[aria-pressed="true"] {
+  border-color: var(--signal);
+  color: var(--signal);
+  box-shadow: 0 0 22px -8px var(--signal);
+}
+@keyframes arrive {
+  from { opacity: 0; scale: 0.6; }
+}
+.orbit-core,
+.orbit > svg {
+  display: none;
+}
+@media (min-width: 900px) {
+  .orbit {
+    display: block;
+    height: 36rem;
+    padding: 0;
+  }
+  .orbit > svg {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .orbit ellipse {
+    fill: none;
+    stroke: var(--rule);
+    vector-effect: non-scaling-stroke;
+  }
+  .orbit ellipse.lit {
+    stroke: rgba(var(--ember), 0.7);
+    stroke-dasharray: 60 340;
+    stroke-width: 2;
+    animation: circle 14s linear infinite;
+  }
+  .orbit-core {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: block;
+    width: min(20rem, 34%);
+    translate: -50% -50%;
+    text-align: center;
+  }
+  .moon {
+    position: absolute;
+    translate: -50% -50%;
+  }
+}
+@keyframes circle {
+  to { stroke-dashoffset: -400; }
+}
+
+/* ------------------------------- research gates --------------------------- */
+
+.gates {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.gate {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-bottom: 0;
+  background: linear-gradient(rgba(var(--ember), 0.02), rgba(var(--ember), 0.1));
+  transition: flex-grow 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.4s;
+}
+/* The doorway of light from the opening scene. */
+.gate::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 3.5rem;
+  height: 45%;
+  translate: -50% 0;
+  border: 2px solid rgba(255, 214, 170, 0.9);
+  border-bottom: 0;
+  box-shadow: 0 0 40px rgba(var(--ember), 0.7), inset 0 0 30px rgba(var(--ember), 0.5);
+  pointer-events: none;
+  transition: width 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), height 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.5s;
+}
+.gate[data-open="true"] {
+  border-color: rgba(var(--ember), 0.55);
+}
+.gate[data-open="true"]::after {
+  width: 100%;
+  height: 100%;
+  opacity: 0.16;
+}
+.gate-head {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  padding: 1.5rem;
+  cursor: pointer;
+  text-align: left;
+}
+.gate-body {
+  position: relative;
+  z-index: 1;
+  padding: 0 1.5rem 2rem;
+  animation: arrive-up 0.6s 0.15s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+@keyframes arrive-up {
+  from { opacity: 0; translate: 0 1rem; }
+}
+.gate:not([data-open="true"]) .gate-head {
+  padding-bottom: 7rem;
+}
+.gate:not([data-open="true"])::after {
+  height: 4.5rem;
+}
+@media (min-width: 1100px) {
+  .gates {
+    flex-direction: row;
+    align-items: stretch;
+    min-height: 38rem;
+  }
+  .gate {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .gate[data-open="true"] {
+    flex-grow: 3.2;
+  }
+  .gate:not([data-open="true"]) .gate-head {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    height: 100%;
+    padding-inline: 1rem;
+    padding-bottom: 1.5rem;
+  }
+  .gate:not([data-open="true"])::after {
+    height: 32%;
+  }
 }
 
 /* ------------------------------- atmosphere ------------------------------- */
@@ -611,12 +902,6 @@ button.node-tag:hover {
   color: var(--signal);
 }
 
-.paper {
-  transition: background-color 0.3s;
-}
-.paper:hover {
-  background: #14171c;
-}
 .contact-row {
   transition: color 0.2s, padding 0.3s;
 }
@@ -634,35 +919,6 @@ button.node-tag:hover {
   inset: 0;
   background: linear-gradient(var(--page-a), rgba(7, 8, 10, 0.55) 30%, rgba(7, 8, 10, 0.92) 78%), url("/hero-poster.webp") center top / cover;
   pointer-events: none;
-}
-
-/* Sideways capabilities: a plain grid until the screen can hold the effect. */
-.pin-track {
-  display: grid;
-  gap: 1px;
-  margin-top: 2rem;
-}
-.pin-panel {
-  padding: 3rem 1.25rem;
-  border-bottom: 1px solid var(--rule);
-}
-@media (min-width: 768px) {
-  .pin-track {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .pin-panel {
-    padding: 3rem 2.5rem;
-  }
-}
-
-@media (max-width: 639px) {
-  .pan {
-    overflow-x: auto;
-    scrollbar-width: thin;
-  }
-  .pan .screen {
-    width: 200%;
-  }
 }
 
 .slides {
@@ -718,35 +974,6 @@ button.node-tag:hover {
     animation-timeline: view();
     animation-range: entry 20% cover 50%;
   }
-
-  @media (min-width: 1024px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
-    .pin {
-      height: calc(var(--panels) * 55svh);
-      view-timeline: --pin block;
-    }
-    .pin-view {
-      position: sticky;
-      top: 0;
-      display: flex;
-      height: 100svh;
-      flex-direction: column;
-      justify-content: center;
-      overflow: hidden;
-    }
-    .pin-track {
-      display: flex;
-      width: max-content;
-      gap: 0;
-      animation: sideways linear both;
-      animation-timeline: --pin;
-      animation-range: contain 0% contain 100%;
-    }
-    .pin-panel {
-      width: 40vw;
-      border-bottom: 0;
-      border-left: 1px solid var(--rule);
-    }
-  }
 }
 
 @keyframes rise {
@@ -768,10 +995,6 @@ button.node-tag:hover {
   from { filter: grayscale(1); scale: 1.15; }
   to { filter: grayscale(0); scale: 1; }
 }
-@keyframes sideways {
-  to { translate: calc(100vw - var(--rail, 0px) - 100%) 0; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
