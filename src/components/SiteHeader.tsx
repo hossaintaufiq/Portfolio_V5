@@ -39,7 +39,7 @@ export default function SiteHeader() {
               href="/resume.pdf"
               target="_blank"
               rel="noreferrer"
-              className="inline-block py-2 font-medium underline decoration-white/30 decoration-2 underline-offset-4 hover:decoration-white"
+              className="inline-block py-2 font-medium underline decoration-rule decoration-2 underline-offset-4 hover:decoration-signal"
             >
               Resume
             </a>

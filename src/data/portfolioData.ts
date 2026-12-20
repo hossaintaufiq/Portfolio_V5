@@ -19,6 +19,12 @@ export interface Project {
   problem?: string;
   built?: string;
   result?: string;
+  /** The system in order, drawn as the diagram on highlighted projects. */
+  flow?: string[];
+  /** Short bullets shown when a highlighted project's details are opened. */
+  points?: string[];
+  /** Named links shown on a highlighted project. */
+  links?: { label: string; href: string }[];
 }
 
 export interface ResearchItem {
@@ -75,14 +81,14 @@ export const PORTFOLIO_DATA = {
   identity: {
     name: "HOSSAIN AHMMED TAUFIQ",
     shortName: "TAUFIQ",
-    title: "Software Engineer · Backend · AI/ML Systems",
+    title: "Applied AI Engineer · Backend AI Engineer",
     location: "Dhaka, Bangladesh",
     /** Shown as the availability badge in the hero. Edit or clear to change it. */
     availability: "Open to backend and AI engineering roles",
     email: "hossainahmmedtaufiq22@gmail.com",
     phone: "+880 1728-360834",
     links: {
-      linkedin: "https://linkedin.com/in/hossaintaufiq",
+      linkedin: "https://www.linkedin.com/in/hossain-ahmmed-129b29253",
       github: "https://github.com/hossaintaufiq",
       portfolio: "#",
       resume: "/resume.pdf",
@@ -102,156 +108,59 @@ export const PORTFOLIO_DATA = {
     ],
   },
 
-  metrics: [
-    {
-      value: "100+",
-      label: "ORGANIZATIONAL & CLIENT REACH",
-      detail: "Through scalable multi-tenant SaaS & enterprise deployments",
-      accent: "orange",
-    },
-    {
-      value: "20%",
-      label: "FRONT-END LOAD TIME REDUCTION",
-      detail: "Code splitting, lazy loading, and bundle optimization at Brooksource",
-      accent: "blue",
-    },
-    {
-      value: "3.83",
-      label: "CGPA / 4.00",
-      detail: "B.Sc. in Computer Science & Engineering, North South University",
-      accent: "green",
-    },
-    {
-      value: "5.00",
-      label: "HSC GPA / 5.00",
-      detail: "Higher Secondary Certificate (Science), Notre Dame College",
-      accent: "dark",
-    },
-  ],
-
-  about: {
-    sectionCode: "01 / ABOUT",
-    headline: "ENGINEER. BUILDER. AI RESEARCHER. FOUNDER.",
-    narrative: [
-      "I am a Software Engineer focused on architecting resilient backend systems, scalable full-stack web applications, and production-grade AI/ML pipelines.",
-      "As the Founder of Softlligence Technologies, I build and contribute to production software deployed across businesses and educational institutions. My work spans multi-tenant SaaS architecture, enterprise ERP engines, and cross-service API design.",
-      "Concurrently pursuing my B.Sc. in Computer Science & Engineering at North South University (CGPA 3.83/4.00), my academic and experimental work is deeply invested in Deep Learning and Multimodal Retrieval-Augmented Generation (RAG) with cross-modal hallucination mitigation.",
-    ],
-    attributes: [
-      {
-        label: "CORE SPECIALIZATION",
-        value: "Backend Services & Distributed Web Applications",
-      },
-      {
-        label: "AI/ML FOCUS",
-        value: "Multimodal RAG, Hallucination Reduction, LLM Pipelines",
-      },
-      {
-        label: "ENTERPRISE FOOTPRINT",
-        value: "Production platforms serving industrial clients & Fortune 500 ecosystems",
-      },
-      {
-        label: "ENGINEERING ETHOS",
-        value: "Strict Typing, Modularity, High Concurrency & Zero Fluff",
-      },
-    ],
-  },
-
-  founderFeature: {
-    badge: "VENTURE / STUDIO",
-    company: "SOFTLLIGENCE TECHNOLOGIES",
-    role: "FOUNDER",
-    websiteUrl: "https://www.softlligence.tech",
-    description:
-      "Founder of Softlligence Technologies and contributor to production software used by businesses and educational institutions.",
-    deliverables: [
-      "Enterprise Manufacturing ERP/MIS multi-tenant platforms",
-      "Production-grade web architecture with strict tenant isolation",
-      "Scalable backend services engineered with TypeScript, Node.js, and PostgreSQL",
-    ],
-    status: "ACTIVE ENGINEERING STUDIO",
-  },
-
   experience: [
     {
       id: "exp-edumax",
-      role: "Backend AI Engineer",
-      company: "Edumax Consultancy and Edumax Labs",
-      period: "Nov 10, 2026 – Present",
+      role: "Software Engineer, Backend AI",
+      company: "Edumax Consultancy",
+      period: "Nov 2026 – Present",
       locationType: "Dhaka, Bangladesh",
-      companyContext:
-        "Education Consultancy & Product Lab · AI-Powered Platforms",
-      description:
-        "Backend AI Engineer at Edumax Consultancy and its product arm, Edumax Labs, building backend services and AI-powered systems for education products.",
+      description: "Building a self-hosted IELTS speaking exam service.",
       points: [
-        "Design and build backend services and APIs that power Edumax Labs' AI-driven education products.",
-        "Develop LLM and retrieval-augmented (RAG) pipelines, from data ingestion to production inference endpoints.",
-        "Own service reliability, data modelling, and integration between AI components and product front-ends.",
-        "Responsible for the speech-to-text and text-to-speech pipeline behind students' speaking practice, with the goal of cutting the cost per session from 25 tk to under 10 tk.",
+        "Chaining speech-to-text, an LLM examiner on vLLM and Ollama, and Kokoro text-to-speech in Python, exposed as an API for the company's websites.",
+        "Replacing a paid third-party service with local inference, targeting a cost cut from 26 taka to under 5 taka per session.",
+        "Designing GPU use and request scheduling for a target of 3,000+ concurrent exam takers.",
       ],
-      highlight:
-        "Building the speech-to-text and text-to-speech pipeline for student speaking practice, aiming to cut the cost per session from 25 tk to under 10 tk.",
-      technologies: [
-        "Python",
-        "FastAPI",
-        "Speech-to-Text",
-        "Text-to-Speech",
-        "LLM Pipelines",
-        "RAG",
-        "PostgreSQL",
-        "REST APIs",
+      technologies: ["Python", "vLLM", "Ollama", "Speech-to-Text", "Kokoro TTS"],
+    },
+    {
+      id: "exp-softlligence",
+      role: "Founder",
+      company: "Softlligence Technologies",
+      period: "Apr 2026 – Present",
+      locationType: "Dhaka, Bangladesh",
+      description: "Leading a 15-member team delivering software for business and education clients.",
+      points: [
+        "Own architecture, code review and delivery.",
+        "Set the backend stack used across company projects: TypeScript, Node.js, Express, Prisma and PostgreSQL on AWS.",
       ],
-      stepLevel: 4,
-      badge: "CURRENT ROLE · ACTIVE",
+      technologies: ["TypeScript", "Node.js", "Express", "Prisma", "PostgreSQL", "AWS"],
     },
     {
       id: "exp-mev",
       role: "Software Engineer",
       company: "MEV (Mango Electric Vehicle)",
-      period: "Jan 2026 – Jun 2026",
+      period: "Jan 2026 – Jul 2026",
       locationType: "On-site",
-      companyContext:
-        "Electric Vehicle Manufacturer · In-House Vehicle Platform & Operations",
-      description:
-        "Maintained and enhanced MEV's internal management systems supporting day-to-day operations, while building software applications for locally built electric vehicles.",
+      description: "CRM, internal systems and software for locally built electric vehicles.",
       points: [
-        "Maintained and enhanced MEV's internal management systems, supporting day-to-day operations across the business.",
-        "Developed applications for MEV's locally built electric vehicles, delivering software for the in-house vehicle platform.",
-        "Built and maintained CRM and customer-facing tools using Next.js, Express.js, PostgreSQL, and TypeScript.",
+        "Built and maintained CRM, customer-facing tools and internal management systems with Next.js, Express.js, PostgreSQL and TypeScript.",
+        "Developed software for MEV's electric vehicles on the in-house vehicle platform.",
       ],
-      highlight:
-        "Engineered vehicle management systems & customer-facing operational tools with Next.js, Express.js, PostgreSQL, and TypeScript.",
-      technologies: [
-        "Next.js",
-        "Express.js",
-        "PostgreSQL",
-        "TypeScript",
-        "Node.js",
-        "Vehicle Platform",
-        "CRM Systems",
-      ],
-      stepLevel: 3,
-      badge: "EV MANUFACTURER",
+      technologies: ["Next.js", "Express.js", "PostgreSQL", "TypeScript"],
     },
     {
-      id: "exp-zerodevs",
-      role: "Software Engineer",
-      company: "ZeroDevs Ltd",
+      id: "exp-americares",
+      role: "Associate Web Developer",
+      company: "Americares",
       period: "Nov 2024 – Dec 2025",
-      locationType: "Hybrid",
-      companyContext: "Bangladeshi SaaS & Software Development Company",
-      description:
-        "Developed Shorborno Cloud, a cloud-based school management SaaS used by more than 200 schools, together with its website, on PHP and Laravel.",
+      locationType: "Remote",
+      description: "Content management and learning management systems for a global health nonprofit.",
       points: [
-        "Built Shorborno Cloud, a multi-tenant school management SaaS used by more than 200 schools.",
-        "Designed the system: microservices behind an API gateway, role-based access control per school, a relational database on AWS, and Cloudflare for the CDN, security and R2 storage.",
-        "Built the PHP and Laravel application and the product's public website.",
+        "Developed the website CMS: backend modules for content publishing, page management and editor workflows.",
+        "Built LMS features for course delivery, enrollment and progress tracking on relational data models and REST APIs.",
       ],
-      highlight:
-        "Built Shorborno Cloud, a multi-tenant school SaaS used by more than 200 schools: microservices, RBAC, AWS and Cloudflare, on PHP and Laravel.",
-      technologies: ["PHP", "Laravel", "AWS", "Cloudflare", "Microservices", "RBAC"],
-      stepLevel: 3,
-      badge: "SAAS · 200+ SCHOOLS",
+      technologies: ["REST APIs", "CMS", "LMS"],
     },
     {
       id: "exp-brooksource",
@@ -259,61 +168,62 @@ export const PORTFOLIO_DATA = {
       company: "Brooksource",
       period: "Apr 2023 – Sep 2024",
       locationType: "Remote",
-      companyContext:
-        "US-based staffing firm delivering React solutions to Fortune 500 clients",
-      description:
-        "Developed and maintained production React.js + TypeScript applications with Redux serving high-traffic enterprise clients across distributed Agile teams.",
+      description: "React and TypeScript applications for Fortune 500 clients.",
       points: [
-        "Developed and maintained production React.js + TypeScript applications with Redux serving high-traffic enterprise clients.",
-        "Reduced front-end load time by 20% through code splitting, lazy loading, and bundle optimisation; designed API integration layers that measurably reduced cross-service latency.",
-        "Consistently shipped features ahead of schedule across distributed Agile teams spanning multiple time zones.",
+        "Developed production React.js and TypeScript applications with Redux for high-traffic enterprise clients.",
+        "Cut front-end load time by 20% through code splitting, lazy loading and bundle optimisation.",
+        "Designed API integration layers that reduced cross-service latency.",
       ],
-      achievement:
-        "Reduced front-end load time by 20% through code splitting, lazy loading, and bundle optimisation; designed API integration layers that measurably reduced cross-service latency.",
-      additional:
-        "Consistently shipped features ahead of schedule across distributed Agile teams spanning multiple time zones.",
-      technologies: [
-        "React.js",
-        "TypeScript",
-        "Redux",
-        "API Integration",
-        "Agile",
-        "Performance Optimization",
-      ],
-      stepLevel: 2,
-      badge: "ENTERPRISE · FORTUNE 500",
-    },
-    {
-      id: "exp-americares",
-      role: "Associate, Web Developer",
-      company: "Americares",
-      period: "Feb 2023 – Nov 2023",
-      locationType: "Remote / Hybrid",
-      companyContext:
-        "Global Health & Humanitarian Organization Web Applications",
-      description:
-        "Built and maintained web applications as an Associate Web Developer, exploring a wide range of tools and modern engineering practices to grow quickly as an engineer.",
-      points: [
-        "Built and maintained web applications as an Associate Web Developer, exploring a wide range of tools and practices to grow quickly as an engineer.",
-        "Collaborated on responsive UI components, cross-browser compatibility, and modular codebase maintenance.",
-      ],
-      technologies: [
-        "JavaScript",
-        "React.js",
-        "HTML5",
-        "CSS3",
-        "REST APIs",
-        "Git",
-      ],
-      stepLevel: 1,
-      badge: "CAREER FOUNDATION",
+      technologies: ["React.js", "TypeScript", "Redux"],
     },
   ] as ExperienceItem[],
 
   projects: [
     {
+      id: "vesperyn",
+      title: "VESPERYN",
+      category: "AIOPS PLATFORM",
+      subtitle: "AI-powered AIOps and incident intelligence",
+      status: "In development",
+      description:
+        "An incident intelligence platform that links logs, metrics, traces and deployments, then has an agent on a local LLM investigate and rank likely root causes with the evidence for and against each.",
+      flow: ["Logs, metrics, traces, deploys", "Detect and correlate", "Agent investigates, read-only", "Ranked root causes with evidence", "Human approves any change"],
+      points: [
+        "Six modules: ingestion, detection, correlation, agent, knowledge and remediation.",
+        "The agent has 8 read-only tools, with step, time and token limits.",
+        "Building a 50-scenario benchmark across 8 fault types, with a held-out set and a rules-only baseline.",
+        "Every state-changing fix needs human approval; telemetry is treated as data and secrets are redacted.",
+      ],
+      technologies: ["Python", "FastAPI", "OpenTelemetry", "Ollama", "PostgreSQL", "Prometheus", "Loki", "Tempo", "Redis", "Next.js", "Docker"],
+      githubUrl: "https://github.com/hossaintaufiq/VESPERYN",
+    },
+    {
+      id: "corvexa",
+      title: "CORVEXA",
+      category: "FRAUD INTELLIGENCE",
+      subtitle: "Graph-based fraud intelligence engine",
+      status: "In development",
+      description:
+        "Models accounts, transactions, devices and merchants as a graph that changes over time, to find fraud rings rather than single suspicious payments.",
+      flow: ["Accounts, transactions, devices, merchants", "Temporal graph", "Features and anomaly detection", "XGBoost against graph neural nets", "Explained risk score for an analyst"],
+      points: [
+        "Graph feature engineering, anomaly detection and explainable risk scoring.",
+        "Evaluated with PR-AUC, Precision@K and Recall@K on time-based splits to prevent leakage.",
+        "An analyst-facing graph view for flagged networks.",
+      ],
+      technologies: ["Python", "NetworkX", "scikit-learn", "XGBoost", "PyTorch Geometric", "FastAPI", "PostgreSQL", "Next.js", "Docker"],
+      githubUrl: "https://github.com/hossaintaufiq/CORVEXA",
+    },
+    {
       id: "softlligence-cloud",
       title: "SOFTLLIGENCE MANUFACTURING CLOUD",
+      flow: ["Sector apps in Next.js", "Tenant, sign-in and role check", "Shared business modules", "Cache and database, isolated per tenant"],
+      points: [
+        "Modules for authentication, inventory, manufacturing, commerce and reporting.",
+        "Role-based access control with tenant isolation.",
+        "A reusable industry-template framework adds a new manufacturing sector on the same core.",
+      ],
+      links: [{ label: "Live demo", href: "https://softlligence-manufacturing-cloud.vercel.app" }],
       category: "ENTERPRISE ERP / MIS SAAS",
       subtitle: "Enterprise Manufacturing ERP/MIS SaaS",
       featured: true,
@@ -348,14 +258,24 @@ export const PORTFOLIO_DATA = {
         "Cloudflare R2",
         "TypeScript",
       ],
-      liveUrl: "https://www.softlligence.tech",
-      githubUrl: "https://github.com/hossaintaufiq",
+      liveUrl: "https://softlligence-manufacturing-cloud.vercel.app",
+      githubUrl: "https://github.com/hossaintaufiq/Softlligence_Manufacturing_Cloud",
     },
     {
       id: "kia-bangladesh",
-      title: "KIA BANGLADESH",
+      title: "KIA BANGLADESH & FEMUR PHYSIO",
+      flow: ["3D models and 2D-to-3D images", "Next.js sites", "Express API: booking, CMS, CRM", "SSLCommerz payments"],
+      points: [
+        "KIA Bangladesh: a Three.js 3D showroom with an in-house 2D-to-3D image engine.",
+        "Femur Physio: a clinic platform with booking, CMS and CRM.",
+        "Both take payments through SSLCommerz.",
+      ],
+      links: [
+        { label: "KIA demo", href: "https://kia-bangladesh.vercel.app" },
+        { label: "Femur Physio", href: "https://www.femurphysio.com" },
+      ],
       category: "AUTOMOTIVE PLATFORM",
-      subtitle: "Immersive 3D Showroom Website for Kia Bangladesh",
+      subtitle: "A 3D car showroom and a clinic platform",
       problem:
         'A car showroom is something you want to see and turn around, not read about.',
       built:
@@ -363,7 +283,7 @@ export const PORTFOLIO_DATA = {
       result:
         'Live at kia-bangladesh.vercel.app.',
       description:
-        "Built a Kia Bangladesh website with an immersive 3D experience, using Three.js with models made in Blender, GSAP and Framer Motion for animation, and an Express and PostgreSQL backend.",
+        "Two client platforms: an immersive 3D site for KIA Bangladesh, built with Three.js, Blender and GSAP, and a booking, CMS and CRM platform for the Femur Physio clinic.",
       additional:
         "Assets are served through the Cloudflare CDN and stored in Cloudflare R2 for fast delivery.",
       technologies: [
@@ -755,93 +675,12 @@ export const PORTFOLIO_DATA = {
   ] as ResearchItem[],
 
   skills: [
-    {
-      name: "PROGRAMMING LANGUAGES",
-      categoryCode: "01_LANG",
-      skills: ["TypeScript", "Python", "PHP", "JavaScript", "C++", "Java", "SQL"],
-    },
-    {
-      name: "BACKEND & ARCHITECTURE",
-      categoryCode: "02_BACK",
-      skills: [
-        "FastAPI",
-        "Node.js",
-        "Express.js",
-        "Laravel",
-        "Django",
-        "REST APIs",
-        "GraphQL",
-        "WebSockets",
-        "Prisma ORM",
-        "Microservices",
-        "RBAC Security",
-      ],
-    },
-    {
-      name: "AI, ML & COMPUTER VISION",
-      categoryCode: "03_AIML",
-      skills: [
-        "Multimodal RAG",
-        "faster-whisper",
-        "OpenCV",
-        "MediaPipe",
-        "Ollama LLMs",
-        "PyTorch / CUDA",
-        "LangChain",
-        "Scikit-learn",
-        "TensorFlow",
-        "Gemini API",
-        "Prompt Engineering",
-        "Vector Databases",
-        "Recommendation & Suggestion Models",
-      ],
-    },
-    {
-      name: "FRONTEND ENGINEERING",
-      categoryCode: "04_FRNT",
-      skills: [
-        "Next.js",
-        "React.js",
-        "React 19",
-        "Tailwind CSS 4",
-        "Redux",
-        "Vite",
-        "HTML5",
-        "CSS3",
-        "Framer Motion",
-      ],
-    },
-    {
-      name: "DATABASES & STORAGE",
-      categoryCode: "05_DATA",
-      skills: ["PostgreSQL", "Prisma", "MySQL", "MongoDB", "SQLite", "Firebase"],
-    },
-    {
-      name: "CLOUD, DEVOPS & SYSTEMS",
-      categoryCode: "06_CLOD",
-      skills: ["AWS", "Cloudflare R2", "Redis", "Docker", "Git", "GitHub Actions", "CI/CD", "Vercel", "FFmpeg"],
-    },
-    {
-      name: "ALGORITHMS & METHODOLOGIES",
-      categoryCode: "07_METH",
-      skills: ["Graph Algorithms (Dijkstra/A*)", "Data Structures", "Agile / Scrum", "Test-Driven Dev", "System Design"],
-    },
-    {
-      name: "DESIGN SENSE & FORMATTING",
-      categoryCode: "08_DSGN",
-      skills: [
-        "UI / UX Design",
-        "Design Systems",
-        "Figma",
-        "Typography & Hierarchy",
-        "Layout & Grid Systems",
-        "Responsive Design",
-        "Accessibility (WCAG)",
-        "Design Tokens",
-        "Motion & Micro-interactions",
-        "Technical Documentation",
-      ],
-    },
+    { name: "Backend", categoryCode: "back", skills: ["FastAPI", "Node.js", "Express.js", "REST APIs", "Microservices", "WebSockets", "Background jobs", "Prisma", "JWT", "RBAC", "Multi-tenancy"] },
+    { name: "Applied AI and ML", categoryCode: "ai", skills: ["LLM integration", "vLLM", "Ollama", "RAG", "PyTorch", "scikit-learn", "XGBoost", "LightGBM", "faster-whisper", "Kokoro TTS", "OpenCV", "CUDA", "Model evaluation"] },
+    { name: "Languages", categoryCode: "lang", skills: ["Python", "TypeScript", "JavaScript", "SQL", "Java", "C++"] },
+    { name: "Data", categoryCode: "data", skills: ["PostgreSQL", "MySQL", "MongoDB", "Firebase", "Schema design", "ML and media pipelines"] },
+    { name: "Cloud and DevOps", categoryCode: "cloud", skills: ["AWS", "Docker", "Git", "GitHub Actions", "CI/CD", "Cloudflare", "Vercel"] },
+    { name: "Frontend", categoryCode: "front", skills: ["React.js", "Next.js", "Redux", "Tailwind CSS", "Vite", "Three.js", "GSAP", "Framer Motion"] },
   ],
 
   education: [

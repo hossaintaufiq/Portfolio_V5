@@ -58,7 +58,7 @@ export default function StickyNav() {
         visible ? "translate-y-0" : "-translate-y-full"
       }`}
     >
-      <div className="mx-auto flex h-14 max-w-[1180px] items-center gap-4 px-5 sm:px-6 md:px-10 min-[1700px]:max-w-[1320px]">
+      <div className="mx-auto flex h-14 max-w-[1120px] items-center gap-4 px-5 sm:px-8">
         <a
           href="#top"
           className="hidden whitespace-nowrap font-serif text-base font-semibold tracking-tight sm:block"

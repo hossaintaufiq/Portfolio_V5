@@ -3,6 +3,7 @@
 // same data that builds the page, so it can never drift from the site.
 
 import { PORTFOLIO_DATA as D, type Project } from "../data/portfolioData";
+import { FEATURED, NAMES, isSpecific } from "../data/projects";
 
 export type Action =
   | { kind: "nav"; label: string; id: string }
@@ -25,27 +26,12 @@ export const FIRST_CHIPS = [
   "How do I contact him?",
 ];
 
-const FEATURED = ["softlligence-cloud", "shorborno-cloud", "kia-bangladesh", "playpen-school", "lucy-ai-assistant"];
-
-const NAMES: Record<string, string> = {
-  "softlligence-cloud": "Softlligence Manufacturing Cloud",
-  "shorborno-cloud": "Shorborno Cloud",
-  "playpen-school": "Playpen School website",
-  "mango-ev": "Mango Electric Vehicle website",
-  "kia-bangladesh": "Kia Bangladesh",
-  "focusflow-app": "FocusFlow",
-  "handtrack-studio": "HandTrack Studio",
-  "lucy-ai-assistant": "Lucy",
-  "uni-admission-portal": "University admission portal",
-  "neptune-shorts": "Neptune Shorts",
-  "dhaka-road-network": "Dhaka Road Network",
-  "acumens-media": "AcuMens Media",
-};
-
 const ALIASES: Record<string, string[]> = {
+  vesperyn: ["vesperyn", "aiops", "incident"],
+  corvexa: ["corvexa", "fraud"],
   "softlligence-cloud": ["softlligence", "manufacturing cloud", "erp", "mis", "steel mill", "garments", "saas"],
   "shorborno-cloud": ["shorborno", "school management", "zerodevs", "zero devs", "laravel"],
-  "kia-bangladesh": ["kia", "showroom"],
+  "kia-bangladesh": ["kia", "showroom", "femur", "physio"],
   "playpen-school": ["playpen", "school", "cms"],
   "lucy-ai-assistant": ["lucy", "voice assistant", "jarvis", "assistant"],
   "mango-ev": ["mango", "ev", "electric vehicle"],
@@ -74,19 +60,8 @@ const firstSentence = (s: string) => {
   return (m ? m[0] : s).trim();
 };
 
-const isSpecific = (url?: string) => {
-  if (!url) return false;
-  try {
-    const u = new URL(url);
-    return u.hostname !== "github.com" || u.pathname.split("/").filter(Boolean).length >= 2;
-  } catch {
-    return false;
-  }
-};
-
 const list = (items: string[]) => items.map((i) => `• ${i}`).join("\n");
 
-const shortCompany = (c: string) => (c.startsWith("Edumax") ? "Edumax Labs" : c);
 
 const RESEARCH_TITLES: Record<string, string> = {
   "res-rag": "Multimodal RAG with cross-modal hallucination reduction",
@@ -96,15 +71,14 @@ const RESEARCH_TITLES: Record<string, string> = {
 };
 
 const SHORT_LABEL: Record<string, string> = {
+  vesperyn: "Vesperyn",
+  corvexa: "Corvexa",
   "softlligence-cloud": "Softlligence",
-  "shorborno-cloud": "Shorborno",
-  "kia-bangladesh": "Kia",
-  "playpen-school": "Playpen",
-  "lucy-ai-assistant": "Lucy",
+  "kia-bangladesh": "KIA",
 };
 
 const projectName = (p: Project) => NAMES[p.id] ?? p.title;
-const navId = (p: Project) => (FEATURED.includes(p.id) ? p.id : "more-projects");
+const navId = (p: Project) => p.id;
 
 /* ------------------------------ knowledge sets ---------------------------- */
 
@@ -150,7 +124,7 @@ function aboutTech(key: string, name: string): Reply | null {
   if (!used.length && !roles.length && !inSkills) return null;
   const parts: string[] = [];
   if (used.length) parts.push(`Projects: ${used.map(projectName).join(", ")}.`);
-  if (roles.length) parts.push(`Roles: ${roles.map((e) => shortCompany(e.company)).join(", ")}.`);
+  if (roles.length) parts.push(`Roles: ${roles.map((e) => e.company).join(", ")}.`);
   const actions: Action[] = [{ kind: "nav", label: "See Skills", id: "skills" }];
   if (used[0]) actions.unshift({ kind: "nav", label: `See ${projectName(used[0])}`, id: navId(used[0]) });
   return {
@@ -234,10 +208,10 @@ export function reply(input: string): Reply {
   }
 
   // Edumax and the speech work.
-  if (hasAny(text, ["edumax", "stt", "tts", "speech", "speaking", "25 tk", "cost per session"])) {
+  if (hasAny(text, ["edumax", "stt", "tts", "speech", "speaking", "ielts", "cost per session"])) {
     const e = D.experience[0];
     return {
-      text: `${e.role} at ${shortCompany(e.company)} since 10 November 2026.\nHe is responsible for the speech-to-text and text-to-speech pipeline behind students' speaking practice, aiming to cut the cost per session from 25 tk to under 10 tk.`,
+      text: `${e.role} at ${e.company} since November 2026.\nHe is building a self-hosted IELTS speaking exam service: speech-to-text, an LLM examiner and text-to-speech, targeting a per-session cost cut from 26 taka to under 5 taka.`,
       actions: [pageActions.experience],
       chips: ["Show projects", "Skills", "Research"],
       autoNav: "experience",
@@ -247,7 +221,7 @@ export function reply(input: string): Reply {
   // Founder and Softlligence the company.
   if (hasAny(text, ["founder", "founded", "startup", "company", "softlligence technologies"])) {
     return {
-      text: `He founded Softlligence Technologies, an engineering studio that ships multi-tenant ERP for manufacturers. Its main product is the Softlligence Manufacturing Cloud, with four Next.js apps on one Express backend.`,
+      text: `He founded Softlligence Technologies, an engineering studio that ships multi-tenant ERP for manufacturers. Its main product is the Softlligence Manufacturing Cloud, a multi-tenant ERP on one Express backend.`,
       actions: [
         { kind: "nav", label: "Show the project", id: "softlligence-cloud" },
         { kind: "link", label: "softlligence.tech", href: D.identity.links.softlligence },
@@ -266,7 +240,7 @@ export function reply(input: string): Reply {
 
   // Sections.
   if (hasAny(text, ["experience", "worked", "work history", "career", "job", "jobs", "role", "roles", "employer", "currently"])) {
-    const lines = D.experience.slice(0, 4).map((e) => `${e.role}, ${shortCompany(e.company)} (${e.period})`);
+    const lines = D.experience.slice(0, 4).map((e) => `${e.role}, ${e.company} (${e.period})`);
     return {
       text: `Recent roles:\n${list(lines)}`,
       actions: [pageActions.experience],
@@ -293,7 +267,7 @@ export function reply(input: string): Reply {
     };
   }
   if (hasAny(text, ["skills", "skill", "stack", "tech", "technologies", "tools", "languages", "toolkit"])) {
-    const pick = D.skills.slice(1, 4).map((c) => `${c.name.charAt(0)}${c.name.slice(1).toLowerCase()}: ${c.skills.slice(0, 5).join(", ")}`);
+    const pick = D.skills.slice(0, 3).map((c) => `${c.name}: ${c.skills.slice(0, 5).join(", ")}`);
     return {
       text: `His strongest areas:\n${list(pick)}`,
       actions: [{ kind: "nav", label: "Go to Skills", id: "skills" }],
@@ -311,7 +285,7 @@ export function reply(input: string): Reply {
         ...FEATURED.map((id): Action => ({ kind: "nav", label: SHORT_LABEL[id], id })),
         { kind: "nav", label: "More projects", id: "more-projects" },
       ],
-      chips: ["Kia Bangladesh", "Playpen School", "Where has he worked?"],
+      chips: ["Vesperyn", "Corvexa", "Where has he worked?"],
       autoNav: "work",
     };
   }
@@ -326,7 +300,7 @@ export function reply(input: string): Reply {
   }
   if (hasAny(text, ["who", "about", "introduce", "yourself", "summary", "taufiq", "hossain"])) {
     return {
-      text: "Hossain Ahmmed Taufiq is a software engineer focused on backend and AI/ML systems. He is the founder of Softlligence Technologies and a backend AI engineer at Edumax Labs, and he is finishing his computer science degree at North South University in Dhaka.",
+      text: "Hossain Ahmmed Taufiq is a software engineer focused on backend and AI/ML systems. He is the founder of Softlligence Technologies and a backend AI engineer at Edumax Consultancy, and he is finishing his computer science degree at North South University in Dhaka.",
       actions: [pageActions.work, pageActions.experience],
       chips: ["Show projects", "Where has he worked?", "Resume"],
     };

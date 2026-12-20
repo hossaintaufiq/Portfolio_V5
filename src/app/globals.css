@@ -3,20 +3,17 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 :root {
-  --ink: #16213a;
+  --ink: #111a2e;
   --muted: #56607a;
   --rule: #cbd1db;
   --signal: #2440d8;
   --surface: rgba(255, 255, 255, 0.55);
   --surface-hover: rgba(255, 255, 255, 0.6);
   --icon-ink: #16213a;
-  --page-a: #edeff2;
+  --page-a: #f5f6f8;
   --page-b: #e9edf5;
   --page-c: #eceff4;
   --page-d: #e7ebf3;
-  --hl: rgba(255, 184, 0, 0.34);
-  --dot: rgba(22, 33, 58, 0.17);
-
   /* Architecture sketches */
   --arch-node: #fbfcfd;
   --arch-node-active: #eef1ff;
@@ -27,17 +24,10 @@
   --arch-zone-stroke: #b4bccb;
   --arch-outer: rgba(36, 64, 216, 0.035);
   --arch-outer-stroke: #9fb0f5;
-
-  /* Hand-drawn underlines, one per tone and shape */
-  --sw-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2 7 C 12 2 20 11 32 6 S 52 3 64 7 S 86 10 98 5' fill='none' stroke='%232440d8' stroke-width='2.4' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
-  --sw-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2 7 C 12 2 20 11 32 6 S 52 3 64 7 S 86 10 98 5' fill='none' stroke='%237f95ff' stroke-width='2.4' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
-  --ss-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 C 30 3 62 10 98 3' fill='none' stroke='%232440d8' stroke-width='2.4' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M14 11 C 40 8 66 12 88 9' fill='none' stroke='%232440d8' stroke-width='1.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
-  --sw-peach: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2 7 C 12 2 20 11 32 6 S 52 3 64 7 S 86 10 98 5' fill='none' stroke='%23ffd9a8' stroke-width='2.4' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
-  --ss-peach: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 C 30 3 62 10 98 3' fill='none' stroke='%23ffd9a8' stroke-width='2.4' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M14 11 C 40 8 66 12 88 9' fill='none' stroke='%23ffd9a8' stroke-width='1.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
-  --ss-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 C 30 3 62 10 98 3' fill='none' stroke='%237f95ff' stroke-width='2.4' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M14 11 C 40 8 66 12 88 9' fill='none' stroke='%237f95ff' stroke-width='1.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
 }
 
-[data-theme="dark"] {
+[data-theme="dark"],
+.stage {
   color-scheme: dark;
   --ink: #e6eaf5;
   --muted: #9aa5c0;
@@ -50,9 +40,6 @@
   --page-b: #0f1628;
   --page-c: #0e1527;
   --page-d: #111a30;
-  --hl: rgba(255, 184, 0, 0.26);
-  --dot: rgba(142, 161, 255, 0.16);
-
   --arch-node: #141c33;
   --arch-node-active: #1d2a5c;
   --arch-track: #2b3552;
@@ -71,7 +58,7 @@
   --color-muted: var(--muted);
   --color-rule: var(--rule);
   --color-signal: var(--signal);
-  --font-serif: var(--font-plex-serif), Georgia, serif;
+  --font-serif: var(--font-display), system-ui, sans-serif;
   --font-sans: var(--font-plex-sans), system-ui, sans-serif;
 }
 
@@ -82,15 +69,7 @@ html {
 
 body {
   overflow-x: clip;
-  /* A very gentle vertical grade so long pages do not feel flat. */
-  background: linear-gradient(
-    180deg,
-    var(--page-a) 0%,
-    var(--page-b) 38%,
-    var(--page-c) 62%,
-    var(--page-d) 100%
-  );
-  background-attachment: scroll;
+  background: var(--page-a);
   color: var(--ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -103,7 +82,8 @@ body {
 }
 
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+summary:focus-visible {
   outline: 2px solid var(--color-signal);
   outline-offset: 3px;
 }
@@ -134,70 +114,52 @@ button:focus-visible {
     linear-gradient(165deg, #16213a 0%, #121a30 55%, #0f1527 100%);
 }
 
-/* A soft light that follows the pointer across the hero. */
-.hero-glow {
-  background: radial-gradient(
-    420px circle at var(--mx, 72%) var(--my, 18%),
-    rgba(127, 149, 255, 0.2),
-    transparent 62%
-  );
+/* The one bold surface: highlighted projects. */
+.stage {
+  background: #0e1528;
+  color: var(--ink);
+  border: 1px solid #222d4a;
+  box-shadow: 0 40px 80px -48px rgba(17, 26, 60, 0.7);
 }
-
-/* The recruiter snapshot: a light pastel card, vibrant in the dark theme. */
-.snapshot {
-  --snap-fg: #16213a;
-  --snap-soft: #3f4a6b;
-  --snap-label: #2440d8;
-  --snap-card: rgba(255, 255, 255, 0.72);
-  --snap-accent: #ff8a5c;
-  --snap-pill: rgba(255, 255, 255, 0.75);
-  --snap-btn: #16213a;
-  --snap-btn-fg: #ffffff;
-  --snap-ghost: rgba(22, 33, 58, 0.38);
-  --snap-ghost-hover: rgba(22, 33, 58, 0.07);
-  --snap-shadow: rgba(36, 64, 216, 0.35);
-  --wave-1: rgba(255, 176, 122, 0.55);
-  --wave-2: rgba(94, 214, 196, 0.5);
-  --wave-3: rgba(124, 144, 255, 0.45);
-  background:
-    radial-gradient(34rem 20rem at 100% -10%, rgba(255, 190, 150, 0.6), transparent 62%),
-    radial-gradient(30rem 18rem at 0% 110%, rgba(150, 228, 212, 0.6), transparent 65%),
-    linear-gradient(118deg, #e4ebff 0%, #eee8ff 52%, #ffeadb 100%);
+.stage-panel:not([hidden]) {
+  animation: panel-in 0.25s ease-out;
 }
-[data-theme="dark"] .snapshot {
-  --snap-fg: #ffffff;
-  --snap-soft: rgba(255, 255, 255, 0.9);
-  --snap-label: #ffe6c6;
-  --snap-card: rgba(255, 255, 255, 0.12);
-  --snap-accent: #ffd9a8;
-  --snap-pill: rgba(0, 0, 0, 0.2);
-  --snap-btn: #ffffff;
-  --snap-btn-fg: #2440d8;
-  --snap-ghost: rgba(255, 255, 255, 0.55);
-  --snap-ghost-hover: rgba(255, 255, 255, 0.15);
-  --snap-shadow: rgba(36, 64, 216, 0.75);
-  --wave-1: rgba(255, 168, 96, 0.55);
-  --wave-2: rgba(34, 211, 197, 0.55);
-  --wave-3: rgba(24, 22, 92, 0.5);
-  background:
-    radial-gradient(34rem 20rem at 100% -10%, rgba(255, 150, 90, 0.34), transparent 62%),
-    radial-gradient(30rem 18rem at 0% 110%, rgba(43, 181, 160, 0.4), transparent 65%),
-    linear-gradient(118deg, #2440d8 0%, #5a3fd9 52%, #8a3fd0 100%);
-}
-[data-theme="dark"] .snapshot .scribble {
-  --sw: var(--sw-peach);
-  --ss: var(--ss-peach);
-}
-
-@keyframes wave-drift {
-  to {
-    transform: translateX(-50%);
+@keyframes panel-in {
+  from {
+    opacity: 0;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .wave-drift {
-    animation: wave-drift 30s linear infinite;
+@media (prefers-reduced-motion: reduce) {
+  .stage-panel:not([hidden]) {
+    animation: none;
   }
+}
+
+.btn {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.15rem;
+  border: 1px solid transparent;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+.btn-solid {
+  background: var(--ink);
+  color: var(--page-a);
+}
+.btn-solid:hover {
+  background: var(--signal);
+}
+.btn-line {
+  border-color: var(--rule);
+}
+.btn-line:hover {
+  border-color: var(--signal);
 }
 
 /* The contact band shades from cobalt into deep indigo. */
@@ -205,178 +167,6 @@ button:focus-visible {
   background:
     radial-gradient(48rem 30rem at 100% 0%, rgba(127, 149, 255, 0.4), transparent 65%),
     linear-gradient(135deg, #2440d8 0%, #1b2f9e 55%, #14205f 100%);
-}
-
-/* A hairline that fades in from the left, used to close the hero. */
-.grade-rule {
-  height: 1px;
-  background: linear-gradient(90deg, rgba(127, 149, 255, 0), #7f95ff 30%, rgba(127, 149, 255, 0));
-}
-
-/* Hand-drawn underline for headlines. Drawn as a background so it follows
-   the text across line wraps. Variants: wave (default) and swash. */
-.scribble {
-  --sw: var(--sw-ink);
-  --ss: var(--ss-ink);
-  background-image: var(--sw);
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  background-size: 100% 0.3em;
-  padding-bottom: 0.14em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-[data-theme="dark"] .scribble,
-.scribble-light {
-  --sw: var(--sw-light);
-  --ss: var(--ss-light);
-}
-.scribble.scribble-peach {
-  --sw: var(--sw-peach);
-  --ss: var(--ss-peach);
-}
-.scribble-swash {
-  background-image: var(--ss);
-  background-size: 100% 0.36em;
-}
-
-@keyframes scribble-draw {
-  from {
-    background-size: 0% 0.3em;
-  }
-  to {
-    background-size: 100% 0.3em;
-  }
-}
-@keyframes scribble-draw-swash {
-  from {
-    background-size: 0% 0.36em;
-  }
-  to {
-    background-size: 100% 0.36em;
-  }
-}
-
-/* Count-up numbers: a registered integer property drives a CSS counter, so
-   there is no script and the final value is already in place for crawlers. */
-@property --num {
-  syntax: "<integer>";
-  initial-value: 0;
-  inherits: false;
-}
-@keyframes count-up {
-  from {
-    --num: 0;
-  }
-}
-@keyframes reveal-in {
-  from {
-    opacity: 0;
-    transform: translateY(22px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.count {
-  --num: var(--to);
-  counter-reset: num var(--num);
-}
-.count::after {
-  content: counter(num);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .scribble {
-    animation: scribble-draw 0.9s cubic-bezier(0.3, 0.7, 0.2, 1) 0.35s both;
-  }
-  .scribble-swash {
-    animation-name: scribble-draw-swash;
-  }
-  .count {
-    animation: count-up 1.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.5s backwards;
-  }
-
-  /* Below the fold: draw and reveal as things scroll into view. */
-  @supports (animation-timeline: view()) {
-    .scribble-view {
-      animation-delay: 0s;
-      animation-duration: 1ms;
-      animation-timeline: view();
-      animation-range: entry 10% entry 90%;
-    }
-    .reveal {
-      animation: reveal-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 60%;
-    }
-  }
-}
-
-/* Faint blueprint dots in the side margins, fading out toward the content. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image: radial-gradient(var(--dot) 1.1px, transparent 1.4px);
-  background-size: 22px 22px;
-  -webkit-mask-image: linear-gradient(90deg, #000 0, transparent 20%, transparent 80%, #000 100%);
-  mask-image: linear-gradient(90deg, #000 0, transparent 20%, transparent 80%, #000 100%);
-}
-
-/* Highlighter pen for key phrases. */
-.hl {
-  color: inherit;
-  background-color: transparent;
-  background-image: linear-gradient(
-    transparent 54%,
-    var(--hl) 54%,
-    var(--hl) 94%,
-    transparent 94%
-  );
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-  padding: 0 0.12em;
-  margin: 0 -0.12em;
-  border-radius: 2px;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-@keyframes hl-in {
-  from {
-    background-size: 0% 100%;
-  }
-  to {
-    background-size: 100% 100%;
-  }
-}
-@keyframes floaty {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .float-a {
-    animation: floaty 6s ease-in-out infinite;
-  }
-  .float-b {
-    animation: floaty 7.5s ease-in-out -2s infinite;
-  }
-  @supports (animation-timeline: view()) {
-    .hl {
-      animation: hl-in linear both;
-      animation-timeline: view();
-      animation-range: entry 15% entry 75%;
-    }
-  }
 }
 
 /* The pulse a section gets when the guide scrolls to it. */
@@ -410,37 +200,22 @@ body::before {
   top: 1rem;
 }
 
-/* Hover-only effects should not stick on touch screens. */
-@media (hover: none) {
-  .group:hover > div {
-    transform: none;
-  }
-}
-
 /* A clean printout: content only, no chrome. */
 @media print {
-  body::before,
-  .hero-glow,
-  .skip-link {
-    display: none !important;
-  }
-  .grade-hero,
-  .grade-contact {
-    background: #fff !important;
-    color: #16213a !important;
-  }
-  .grade-hero *,
-  .grade-contact * {
-    color: #16213a !important;
-  }
+  .skip-link,
   [aria-label="Sticky navigation"],
   [aria-label="Portfolio guide"],
-  [aria-label="Sections"],
-  [aria-label="Contact shortcuts"],
   button[aria-label*="guide"] {
     display: none !important;
   }
-  section {
-    break-inside: avoid-page;
+  .stage,
+  .grade-hero,
+  .grade-contact {
+    background: #fff !important;
+    color: #111a2e !important;
+  }
+  .stage *,
+  .grade-contact * {
+    color: #111a2e !important;
   }
 }

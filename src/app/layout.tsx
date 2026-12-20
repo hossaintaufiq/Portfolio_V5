@@ -1,14 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Serif, IBM_Plex_Sans } from "next/font/google";
+import { Bricolage_Grotesque, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import { PORTFOLIO_DATA } from "@/data/portfolioData";
 
-const plexSerif = IBM_Plex_Serif({
-  variable: "--font-plex-serif",
+const display = Bricolage_Grotesque({
+  variable: "--font-display",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
 });
 
 const plexSans = IBM_Plex_Sans({
@@ -21,7 +19,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Hossain Ahmmed Taufiq — Software Engineer · Backend & AI Systems",
   description:
-    "Software Engineer building scalable backend services and AI-powered products. Backend AI Engineer at Edumax Labs and Founder of Softlligence Technologies, building multi-tenant ERP and speech AI.",
+    "Applied AI and backend engineer building multi-tenant SaaS, local LLM services, and incident and fraud intelligence systems. Founder of Softlligence Technologies.",
   keywords: [
     "Hossain Ahmmed Taufiq",
     "Software Engineer",
@@ -35,7 +33,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "HOSSAIN AHMMED TAUFIQ | Software Engineer · Backend · AI/ML Systems",
     description:
-      "Software Engineer building scalable backend services and AI-powered products. Backend AI Engineer at Edumax Labs and Founder of Softlligence Technologies, building multi-tenant ERP and speech AI.",
+      "Applied AI and backend engineer building multi-tenant SaaS, local LLM services, and incident and fraud intelligence systems. Founder of Softlligence Technologies.",
     url: SITE_URL,
     siteName: SITE_NAME,
     locale: "en_US",
@@ -50,8 +48,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#EDEFF2" },
-    { media: "(prefers-color-scheme: dark)", color: "#0D1324" },
+    { media: "(prefers-color-scheme: light)", color: "#F5F6F8" },
+    { media: "(prefers-color-scheme: dark)", color: "#0B1020" },
   ],
 };
 
@@ -60,8 +58,8 @@ const personLd = {
   "@type": "Person",
   name: SITE_NAME,
   url: SITE_URL,
-  jobTitle: "Backend AI Engineer",
-  worksFor: { "@type": "Organization", name: "Edumax Labs" },
+  jobTitle: "Applied AI Engineer",
+  worksFor: { "@type": "Organization", name: "Edumax Consultancy" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "North South University" },
   address: { "@type": "PostalAddress", addressLocality: "Dhaka", addressCountry: "BD" },
   sameAs: [PORTFOLIO_DATA.identity.links.linkedin, PORTFOLIO_DATA.identity.links.github],
@@ -79,7 +77,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${plexSerif.variable} ${plexSans.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${plexSans.variable}`} suppressHydrationWarning>
       <body className="min-h-screen bg-paper text-ink font-sans antialiased">
         <script
           dangerouslySetInnerHTML={{

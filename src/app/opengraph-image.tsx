@@ -6,9 +6,9 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 const proof = [
-  ["200+", "schools on the SaaS I build"],
-  ["4 apps", "on one multi-tenant backend"],
-  ["20%", "faster front-end load"],
+  ["3+ years", "building production software"],
+  ["15", "people in the team I lead"],
+  ["600+", "LeetCode problems solved"],
 ];
 
 // The link-preview card shown when the site is shared.
@@ -57,7 +57,7 @@ export default function Image() {
               maxWidth: 1000,
             }}
           >
-            I build the backend and AI systems behind education and manufacturing software.
+            I build backend and AI systems for real businesses.
           </div>
           <div style={{ display: "flex", width: 420, height: 6, background: "#7f95ff", marginTop: 18, borderRadius: 6 }} />
         </div>

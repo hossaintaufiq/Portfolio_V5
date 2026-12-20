@@ -39,8 +39,7 @@ export default function Footer() {
         </a>
       </div>
       <p className="mt-8 border-t border-rule pt-5 text-xs">
-        &copy; {new Date().getFullYear()} Hossain Ahmmed Taufiq. Designed and built by hand with Next.js, Tailwind
-        CSS and no template. Updated {updated}.
+        &copy; {new Date().getFullYear()} Hossain Ahmmed Taufiq. Updated {updated}.
       </p>
     </footer>
   );
